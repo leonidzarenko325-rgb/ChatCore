@@ -79,6 +79,14 @@ Cloudflare Worker развёртывается отдельно от этого 
 
 [Создайте Issue на GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
 
+## ❤️ Поддержать ChatCore
+
+Если вам нравится ChatCore и вы хотите поддержать его развитие, вы можете отправить добровольное пожертвование:
+
+[Поддержать через DonationAlerts](https://www.donationalerts.com/r/iphone11core)
+
+Каждый вклад помогает развитию проекта. Спасибо за поддержку!
+
 ## 📄 Лицензия
 
 Проект распространяется под лицензией MIT. Подробности находятся в файле `LICENSE`.
