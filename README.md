@@ -76,6 +76,14 @@ Found a bug or have an idea?
 
 [Open an issue on GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
 
+## ❤️ Support ChatCore
+
+If you like ChatCore and want to support its development, you can make a voluntary donation:
+
+[Donate via DonationAlerts](https://www.donationalerts.com/r/iphone11core)
+
+Every contribution helps support the project and its future development. Thank you!
+
 ## 📄 License
 
 See the `LICENSE` file.
