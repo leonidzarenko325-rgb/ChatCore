@@ -1,79 +1,85 @@
-# ChatCore for Windows 0.1.0
+# ChatCore for Windows 💜
 
-Windows-клиент ChatCore на WinUI 3 и .NET 10. Это pre-release 0.1.0: в этой версии основной фокус — аккаунт, список диалогов, личные сообщения и базовое realtime-подключение.
+**ChatCore** is a modern Windows desktop messaging application built with C#, WinUI 3 and .NET 10.
 
-## Технологии
+**Version:** 0.1.0 Pre-release  
+**Platform:** Windows 10 / Windows 11 (x64)
 
-- Приложение публикуется как обычный unpackaged EXE (`WindowsPackageType=None`); MSIX не создаётся. Установщик EXE собирается отдельно через Inno Setup.
+## ✨ Features
+
+- Account registration and authentication.
+- Optional email verification.
+- Persistent sessions with Windows DPAPI token protection.
+- Chat list and message history.
+- Text messaging.
+- User search and direct conversations.
+- Realtime messaging and online presence via WebSocket.
+- Light and dark themes.
+- Russian and English interface.
+- Network and authentication error handling.
+
+## 📥 Installation
+
+1. Open the [Releases](https://github.com/leonidzarenko325-rgb/ChatCore/releases) page.
+2. Download `ChatCoreInstaller.exe`.
+3. Run the installer.
+4. Follow the installation instructions.
+5. Launch ChatCore.
+
+## 💻 System Requirements
+
+- Windows 10 version 1809 or newer.
+- Windows 11.
+- 64-bit x64 processor.
+
+## 🛠️ Technologies
 
 - C# / .NET 10
-- WinUI 3 / Windows App SDK 1.8
-- Windows 10 1809+ и Windows 11 (x64)
-- `HttpClient` + `System.Text.Json` для REST API
-- `ClientWebSocket` для realtime
-- Windows DPAPI для шифрования сохранённого токена текущим пользователем
+- WinUI 3
+- Windows App SDK 1.8
+- HttpClient
+- System.Text.Json
+- ClientWebSocket
+- Windows DPAPI
 
-## Возможности 0.1.0
+## 🌐 API
 
-- Вход по email или имени пользователя.
-- Регистрация по email, имени пользователя и паролю с обязательным подтверждением email шестизначным кодом.
-- Повторная отправка кода подтверждения email.
-- Запоминание сессии с шифрованием токена через DPAPI.
-- Получение списка чатов и истории сообщений.
-- Отправка текстовых сообщений.
-- Поиск пользователей и создание личного диалога.
-- WebSocket-подключение к чату и отдельное подключение Presence.
-- Тёмная / светлая тема и RU / EN интерфейс.
-- Обработка ошибок сети, API и истёкшей сессии.
+ChatCore uses a Cloudflare Worker backend for authentication, messaging and realtime communication.
 
-## Требования для сборки
+The API endpoint is configured in:
 
-- Visual Studio 2026.
-- .NET 10 SDK.
-- Workload **Разработка приложений для Windows**.
-- Windows App SDK 1.8 (пакет восстанавливается через NuGet).
+`ChatCore.App/Services/ChatCoreApiClient.cs`
 
-## Запуск
+API routes are defined in:
 
-1. Открой `ChatCore.sln`.
-2. Выбери `Debug` и `x64`.
-3. Установи `ChatCore.App` как Startup Project.
-4. Выполни восстановление NuGet-пакетов.
-5. Собери Solution и нажми F5.
+`ChatCore.App/Services/ApiRoutes.cs`
 
-## Создание установщика EXE
+The Worker is deployed separately from this repository.
 
-Для создания `ChatCoreInstaller.exe` запусти `Build-Installer.bat` из корня проекта. Нужны .NET 10 SDK, workload разработки Windows-приложений и Inno Setup 6. Готовый установщик появится в `installer-output\ChatCoreInstaller.exe`. Подробности — в [`installer/README.md`](installer/README.md).
+## 🔒 Security
 
-Установщик включает self-contained публикацию Windows App SDK, поэтому отдельная установка Windows App Runtime на целевом ПК не требуется. Размер установщика будет больше обычной framework-dependent сборки.
+- Session tokens are protected using Windows DPAPI.
+- HTTPS/WSS certificate validation remains enabled.
+- Never commit API secrets, private tokens or signing keys.
 
-## Регистрация и подтверждение email
+## 🚧 Planned Features
 
-- Имя пользователя: 3–24 символа, только латинские `a-z`, цифры `0-9` и `_`.
-- Пароль: 10–128 символов.
-- После регистрации Worker отправляет шестизначный код на email. До подтверждения вход недоступен.
-- Код подтверждается через `/api/v1/auth/verify-email`; повторная отправка — `/api/v1/auth/resend-verification`. После успешного подтверждения Worker возвращает access token и клиент открывает сессию.
+- File attachments.
+- Voice and video calls.
+- Group administration.
+- Channels and bots.
+- Extended friends system.
 
-## API
+## 🐛 Feedback
 
-Базовый адрес Worker задаётся в `ChatCore.App/Services/ChatCoreApiClient.cs`:
+Found a bug or have an idea?
 
-`https://chatcore-api.leonidzarenko325.workers.dev/`
+[Open an issue on GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
 
-Пути REST API собраны в одном месте — `ChatCore.App/Services/ApiRoutes.cs`. Там же находятся realtime-пути:
+## 📄 License
 
-- `/api/v1/chats/{chatId}/realtime`
-- `/api/v1/realtime/presence`
+See the `LICENSE` file.
 
-Подробности и ожидаемые REST-контракты описаны в [`docs/API-INTEGRATION.md`](docs/API-INTEGRATION.md). Перед публичным релизом необходимо выполнить интеграционную проверку на развёрнутом Worker: локальная среда разработки не имеет доступа к Cloudflare Worker и не может подтвердить совпадение всех REST-маршрутов и JSON-полей.
+---
 
-## Безопасность
-
-- Токен не записывается в открытом виде: DPAPI шифрует его для текущего пользователя Windows.
-- В проекте нет встроенных API-секретов или паролей.
-- TLS-проверка HTTPS/WSS не отключается.
-- Не добавляй JWT, внутренние секреты Worker или ключи подписи в Git.
-
-## Пока не входит в 0.1.0
-
-Файловые вложения, голосовые и видеозвонки, групповые административные функции, каналы, боты и расширенная система друзей.
+**ChatCore — Your conversations, your space.** 💜
