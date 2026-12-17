@@ -1,0 +1,1628 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100d18">
+    <meta name="description" content="ChatCore — пользовательское соглашение, условия использования и политика конфиденциальности.">
+    <title>ChatCore — Legal</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg: #100d18;
+            --panel: #191424;
+            --surface: rgba(255,255,255,.055);
+            --line: rgba(255,255,255,.11);
+            --text: #f7f3ff;
+            --muted: #aaa1b9;
+            --purple: #a981ff;
+            --purple2: #8059e8;
+            --green: #73ddb0;
+            --ease: cubic-bezier(.2,.8,.2,1);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans',sans-serif;
+            overflow-x: hidden;
+        }
+
+            body:before,
+            body:after {
+                content: "";
+                position: fixed;
+                pointer-events: none;
+                z-index: -1;
+                border-radius: 50%;
+                filter: blur(110px);
+            }
+
+            body:before {
+                width: 480px;
+                height: 480px;
+                right: -150px;
+                top: -180px;
+                background: #8257e8;
+                opacity: .24;
+            }
+
+            body:after {
+                width: 400px;
+                height: 400px;
+                left: -180px;
+                top: 55%;
+                background: #553c9c;
+                opacity: .17;
+            }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+            button:focus-visible,
+            a:focus-visible {
+                outline: 2px solid var(--purple);
+                outline-offset: 4px;
+            }
+
+        .wrap {
+            width: min(1160px,calc(100% - 40px));
+            margin: auto;
+        }
+
+        .icon {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .glass {
+            background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+            border: 1px solid var(--line);
+            backdrop-filter: blur(24px) saturate(145%);
+            -webkit-backdrop-filter: blur(24px) saturate(145%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.08),0 18px 55px #0003;
+        }
+
+        /* NAVIGATION */
+
+        .nav {
+            height: 76px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(16,13,24,.86);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid #ffffff0d;
+        }
+
+        .navin {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font: 800 21px Manrope,sans-serif;
+            letter-spacing: -.05em;
+        }
+
+        .logo {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(145deg,#d1b3ff,#8054e9);
+            box-shadow: 0 8px 26px #8b5bea66;
+        }
+
+            .logo .icon {
+                width: 24px;
+                height: 24px;
+                color: white;
+            }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 15px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: #ffffff08;
+            color: #e7dfff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s var(--ease);
+        }
+
+            .nav-btn:hover {
+                background: #ffffff16;
+                transform: translateY(-2px);
+            }
+
+            .nav-btn.primary {
+                border-color: transparent;
+                background: linear-gradient(130deg,#b38cff,#8056e7);
+                color: white;
+                box-shadow: 0 8px 24px #8258e844;
+            }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 0 42px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid #a981ff42;
+            background: #9c74ff16;
+            border-radius: 99px;
+            color: #d4c2ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #b895ff;
+            box-shadow: 0 0 0 5px #a981ff20,0 0 16px #b895ff;
+        }
+
+        h1, h2, h3 {
+            font-family: Manrope,sans-serif;
+            letter-spacing: -.045em;
+        }
+
+        .hero h1 {
+            font-size: clamp(39px,5.5vw,62px);
+            line-height: 1.08;
+            margin: 22px 0 17px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg,#d7c1ff,#9c79ff 48%,#edb6ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 690px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 23px;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #ffffff07;
+            color: #a99fb7;
+            font-size: 10px;
+        }
+
+            .meta-chip strong {
+                color: #d8c8f5;
+                font-weight: 700;
+            }
+
+        /* DOCUMENT LAYOUT */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 255px minmax(0,1fr);
+            gap: 20px;
+            align-items: start;
+            padding-bottom: 85px;
+        }
+
+        .sidebar,
+        .document {
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 18px 55px #0002;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 94px;
+            padding: 14px;
+        }
+
+        .sidebar-title {
+            padding: 9px 10px 13px;
+            color: #82798e;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        .doc-tab {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 11px;
+            margin: 3px 0;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background: transparent;
+            color: #b9b0c7;
+            cursor: pointer;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s var(--ease);
+        }
+
+            .doc-tab:hover {
+                background: #ffffff0b;
+                color: white;
+            }
+
+            .doc-tab.active {
+                color: #eadfff;
+                background: #9c74ff20;
+                border-color: #a981ff2c;
+            }
+
+            .doc-tab .tab-icon {
+                width: 29px;
+                height: 29px;
+                display: grid;
+                place-items: center;
+                flex: 0 0 auto;
+                border-radius: 9px;
+                background: #ffffff0b;
+                font-size: 14px;
+            }
+
+            .doc-tab.active .tab-icon {
+                background: #a981ff25;
+            }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--line);
+            margin: 13px 5px;
+        }
+
+        .sidebar-info {
+            padding: 11px;
+            border-radius: 13px;
+            background: #ffffff07;
+            color: #8f869d;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+            .sidebar-info strong {
+                display: block;
+                color: #d4c2ff;
+                margin-bottom: 4px;
+            }
+
+        /* DOCUMENT */
+
+        .document {
+            min-height: 550px;
+            padding: clamp(22px,4vw,42px);
+            animation: documentIn .35s var(--ease);
+        }
+
+            .document[hidden] {
+                display: none;
+            }
+
+        @keyframes documentIn {
+            from {
+                opacity: 0;
+                transform: translateY(9px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .document-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .document-label {
+            color: #bda4ff;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        .document-version {
+            color: #8f869d;
+            font-size: 10px;
+        }
+
+        .document h2 {
+            font-size: clamp(24px,3vw,31px);
+            line-height: 1.2;
+            margin: 0 0 17px;
+        }
+
+        .document h3 {
+            color: #f1eaff;
+            font-size: 16px;
+            margin: 31px 0 9px;
+        }
+
+        .document p,
+        .document li {
+            color: #c0b7cc;
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .document p {
+            margin: 10px 0
+        }
+
+        .document ul {
+            padding-left: 22px;
+            margin: 10px 0;
+        }
+
+        .document li {
+            margin: 7px 0
+        }
+
+        .document strong {
+            color: #eee5ff;
+            font-weight: 700;
+        }
+
+        .document a {
+            color: #c6aaff;
+            text-decoration: underline;
+            text-decoration-color: #a981ff55;
+            text-underline-offset: 3px;
+        }
+
+            .document a:hover {
+                color: white
+            }
+
+        .note {
+            padding: 15px 17px;
+            margin: 20px 0;
+            border: 1px solid #a981ff38;
+            border-radius: 14px;
+            background: #9c74ff12;
+            color: #d6c9e8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+            .note.warning {
+                border-color: #e6b66c45;
+                background: #e6b66c0c;
+                color: #e8d2ad;
+            }
+
+        .doc-section {
+            padding-bottom: 19px;
+            border-bottom: 1px solid #ffffff0c;
+        }
+
+            .doc-section:last-child {
+                border-bottom: 0
+            }
+
+        .owner-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px;
+            margin: 20px 0;
+            border: 1px solid #a981ff35;
+            border-radius: 16px;
+            background: linear-gradient(120deg,#a981ff14,#ffffff05);
+        }
+
+        .owner-icon {
+            width: 43px;
+            height: 43px;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #a981ff20;
+            color: #d6c3ff;
+            font-size: 20px;
+        }
+
+        .owner-card strong {
+            display: block;
+            color: white;
+            font-size: 13px;
+        }
+
+        .owner-card small {
+            display: block;
+            color: #a99fb7;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #ffffff12;
+            padding: 30px 0;
+            color: #877e94;
+            font-size: 11px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: white;
+            font: 800 16px Manrope,sans-serif;
+        }
+
+        .footer-logo {
+            width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: linear-gradient(145deg,#d1b3ff,#8054e9);
+            color: white;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            flex-wrap: wrap;
+        }
+
+            .footer-links a {
+                color: #a79db4;
+                transition: .2s;
+            }
+
+                .footer-links a:hover {
+                    color: white
+                }
+
+        /* RESPONSIVE */
+
+        @media(max-width:850px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                position: static
+            }
+
+            .sidebar-title, .sidebar-divider, .sidebar-info {
+                display: none
+            }
+
+            .sidebar {
+                display: flex;
+                gap: 5px;
+                overflow-x: auto;
+                padding: 9px;
+            }
+
+            .doc-tab {
+                width: auto;
+                flex: 0 0 auto;
+                white-space: nowrap;
+                margin: 0;
+            }
+
+            .document {
+                min-height: 0
+            }
+        }
+
+        @media(max-width:600px) {
+            .wrap {
+                width: calc(100% - 30px)
+            }
+
+            .nav {
+                height: 68px
+            }
+
+            .hero {
+                padding: 49px 0 30px
+            }
+
+                .hero h1 {
+                    font-size: clamp(37px,10vw,50px)
+                }
+
+                .hero p {
+                    font-size: 13px
+                }
+
+            .nav-btn.home-link {
+                display: none
+            }
+
+            .layout {
+                gap: 12px;
+                padding-bottom: 55px
+            }
+
+            .sidebar {
+                border-radius: 16px
+            }
+
+            .doc-tab {
+                padding: 9px;
+                font-size: 10px;
+                gap: 7px
+            }
+
+                .doc-tab .tab-icon {
+                    width: 25px;
+                    height: 25px
+                }
+
+            .document {
+                padding: 21px 17px;
+                border-radius: 18px
+            }
+
+                .document p, .document li {
+                    font-size: 12px
+                }
+
+                .document h3 {
+                    font-size: 15px
+                }
+
+            .footer-row {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* ChatCore Legal visual refinement */
+        .nav { box-shadow: 0 10px 35px #0002; }
+        .brand { letter-spacing: -.045em; }
+        .document { box-shadow: 0 24px 80px #0003, inset 0 1px 0 #ffffff0b; }
+        .doc-tab { transition: transform .22s var(--ease), border-color .22s, background .22s; }
+        .doc-tab:hover { transform: translateY(-2px); }
+        .doc-section { scroll-margin-top: 110px; }
+        .doc-section h2, .doc-section h3 { color: #eee7fb; }
+        .doc-section p, .doc-section li { line-height: 1.85; }
+        .doc-section a { color: #c6adff; text-decoration: underline; text-decoration-color: #a981ff55; text-underline-offset: 3px; }
+        .doc-section a:hover { color: #e0d1ff; }
+        @media(max-width:700px) { .document { border-radius: 18px; } }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="nav">
+        <div class="wrap navin">
+
+            <a class="brand" href="index.html">
+                <span class="logo">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-6 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" />
+                        <path d="M7 9h10M7 13h7" />
+                    </svg>
+                </span>
+                ChatCore
+            </a>
+
+            <div class="nav-actions">
+                <button class="nav-btn" id="langBtn" type="button">EN</button>
+
+                <a class="nav-btn home-link" href="index.html">
+                    <span data-ru="На главную" data-en="Home">На главную</span>
+                </a>
+
+                <a class="nav-btn primary"
+                   href="https://github.com/leonidzarenko325-rgb/ChatCore"
+                   target="_blank" rel="noopener">
+                    GitHub ↗
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="hero">
+            <span class="eyebrow">
+                <i class="pulse"></i>
+                CHATCORE · LEGAL CENTER
+            </span>
+
+            <h1>
+                <span data-ru="Правовая" data-en="Legal">Правовая</span>
+                <span class="gradient" data-ru="информация." data-en="information.">информация.</span>
+            </h1>
+
+            <p data-ru="Документы ChatCore. Здесь собраны пользовательское соглашение, условия использования и политика конфиденциальности."
+               data-en="ChatCore documents. Find the User Agreement, Terms of Use, and Privacy Policy here.">
+                Документы ChatCore. Здесь собраны пользовательское соглашение, условия использования и политика конфиденциальности.
+            </p>
+
+            <div class="hero-meta">
+                <span class="meta-chip">
+                    <strong>v1.0</strong>
+                    <span data-ru="Версия документов" data-en="Document version">Версия документов</span>
+                </span>
+
+                <span class="meta-chip">
+                    <span data-ru="Обновлено:" data-en="Updated:">Обновлено:</span>
+                    <strong>16.12.2026</strong>
+                </span>
+            </div>
+        </section>
+
+        <div class="layout">
+
+            <aside class="sidebar">
+
+                <div class="sidebar-title" data-ru="ДОКУМЕНТЫ" data-en="DOCUMENTS">
+                    ДОКУМЕНТЫ
+                </div>
+
+                <button class="doc-tab active" data-doc="agreement"
+                        type="button" aria-pressed="true">
+                    <span class="tab-icon">📄</span>
+                    <span data-ru="Пользовательское соглашение" data-en="User Agreement">Пользовательское соглашение</span>
+                </button>
+
+                <button class="doc-tab" data-doc="terms"
+                        type="button" aria-pressed="false">
+                    <span class="tab-icon">⚖️</span>
+                    <span data-ru="Условия использования" data-en="Terms of Use">Условия использования</span>
+                </button>
+
+                <button class="doc-tab" data-doc="privacy"
+                        type="button" aria-pressed="false">
+                    <span class="tab-icon">🔒</span>
+                    <span data-ru="Конфиденциальность" data-en="Privacy Policy">Конфиденциальность</span>
+                </button>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-info">
+                    <strong>ChatCore</strong>
+                    <span data-ru="Независимый проект для общения."
+                          data-en="An independent messaging project.">
+                        Независимый проект для общения.
+                    </span>
+                </div>
+
+            </aside>
+
+            <!-- USER AGREEMENT -->
+
+            <article class="document" id="agreement">
+
+                <div class="document-top">
+                    <span class="document-label" data-ru="ДОКУМЕНТ 01" data-en="DOCUMENT 01">ДОКУМЕНТ 01</span>
+                    <span class="document-version">ChatCore · v1.0</span>
+                </div>
+
+                <div class="ru">
+
+                    <h2>Пользовательское соглашение</h2>
+
+                    <p>
+                        Настоящее Пользовательское соглашение регулирует использование приложения ChatCore,
+                        его официального сайта и связанных сервисов (далее — «Сервис»).
+                    </p>
+
+                    <div class="note warning">
+                        Документ является проектной основой и требует проверки перед публикацией.
+                        Владелец проекта должен проверить его соответствие фактической работе приложения
+                        и применимому законодательству.
+                    </div>
+
+                    <div class="owner-card">
+                        <div class="owner-icon">✦</div>
+                        <div>
+                            <strong>ChatCore — независимый проект</strong>
+                            <small>Разработчик и оператор проекта не публикуют личные контактные данные на этой странице.</small>
+                        </div>
+                    </div>
+
+                    <section class="doc-section">
+                        <h3>1. Общие положения</h3>
+                        <p>
+                            ChatCore — приложение для обмена сообщениями и общения между пользователями.
+                            Настоящее соглашение определяет основные правила использования Сервиса.
+                        </p>
+                        <p>
+                            Используя Сервис, создавая аккаунт или устанавливая приложение,
+                            Пользователь подтверждает, что ознакомился с условиями документа.
+                        </p>
+                        <p>
+                            Если Пользователь не согласен с условиями, он должен прекратить использование Сервиса.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. Регистрация и аккаунт</h3>
+                        <ul>
+                            <li>Для доступа к отдельным функциям может потребоваться создание аккаунта.</li>
+                            <li>Пользователь обязуется предоставлять достоверные регистрационные сведения.</li>
+                            <li>Пользователь должен принимать разумные меры для защиты своих учётных данных.</li>
+                            <li>При подозрении на несанкционированный доступ рекомендуется обратиться к оператору Сервиса.</li>
+                        </ul>
+                        <p>
+                            Пользователь несёт ответственность за действия, совершённые через его аккаунт,
+                            в пределах, допускаемых применимым законодательством.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Правила поведения</h3>
+                        <p>При использовании ChatCore запрещается:</p>
+                        <ul>
+                            <li>Использовать Сервис для мошенничества и иной незаконной деятельности.</li>
+                            <li>Распространять вредоносное программное обеспечение и фишинговые ссылки.</li>
+                            <li>Угрожать другим пользователям, преследовать их или намеренно мешать общению.</li>
+                            <li>Нарушать права на интеллектуальную собственность и иные права третьих лиц.</li>
+                            <li>Пытаться получить несанкционированный доступ к аккаунтам или данным других пользователей.</li>
+                            <li>Нарушать работу серверов, API и других компонентов Сервиса.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Сообщения и пользовательский контент</h3>
+                        <p>
+                            Пользователь сохраняет права на принадлежащие ему материалы,
+                            которые он создаёт и отправляет через ChatCore.
+                        </p>
+                        <p>
+                            Для работы функций Сервиса оператору может потребоваться технически
+                            обрабатывать, передавать и хранить пользовательский контент.
+                            Такая обработка должна ограничиваться объёмом, необходимым для предоставления функций приложения.
+                        </p>
+                        <p>
+                            Пользователь самостоятельно отвечает за законность и содержание отправляемых материалов.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Доступность Сервиса</h3>
+                        <p>
+                            ChatCore развивается и может получать обновления, исправления и новые функции.
+                            Отдельные возможности могут временно становиться недоступными из-за технических работ,
+                            сбоев сети или проблем серверной инфраструктуры.
+                        </p>
+                        <p>
+                            Версия 0.1.0 является предварительным выпуском.
+                            Поэтому возможны ошибки, нестабильная работа и изменения функциональности.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Интеллектуальная собственность</h3>
+                        <p>
+                            Название ChatCore, фирменное оформление, логотип, дизайн и оригинальные
+                            материалы проекта принадлежат соответствующим правообладателям.
+                        </p>
+                        <p>
+                            Права на сторонние библиотеки и компоненты определяются их собственными лицензиями.
+                            Использование материалов ChatCore за пределами разрешённого законом или лицензией
+                            требует согласия соответствующего правообладателя.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. Ограничение ответственности</h3>
+                        <p>
+                            Сервис предоставляется в текущем состоянии и в пределах технических возможностей проекта.
+                            Оператор не гарантирует абсолютную бесперебойность работы приложения.
+                        </p>
+                        <p>
+                            Ничто в настоящем соглашении не исключает права Пользователя или ответственность оператора,
+                            которые не могут быть ограничены применимым законодательством.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Изменение соглашения</h3>
+                        <p>
+                            Оператор может обновлять настоящее соглашение.
+                            Актуальная версия публикуется на официальном сайте ChatCore.
+                            О существенных изменениях пользователи должны уведомляться разумным способом.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Прекращение использования</h3>
+                        <p>
+                            Пользователь может прекратить использование приложения в любое время.
+                            Запросы, связанные с аккаунтом и его удалением, направляются через доступные
+                            в приложении функции или официальный канал связи проекта.
+                        </p>
+                        <p>
+                            Фактический порядок удаления аккаунта и связанных данных должен соответствовать
+                            реализованным возможностям ChatCore.
+                        </p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Контакты</h3>
+                        <p>
+                            По вопросам работы проекта можно обратиться через
+                            <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">
+                                GitHub Issues
+                            </a>.
+                            Не публикуйте в открытых обращениях пароли, токены и личную переписку.
+                        </p>
+                    </section>
+
+                </div>
+
+                <div class="en" hidden>
+
+                    <h2>User Agreement</h2>
+
+                    <p>
+                        This User Agreement governs the use of the ChatCore application,
+                        its official website, and related services (the "Service").
+                    </p>
+
+                    <div class="note warning">
+                        This document is a project draft and must be reviewed before publication.
+                        The project operator should verify that it reflects the actual application
+                        functionality and applicable law.
+                    </div>
+
+                    <div class="owner-card">
+                        <div class="owner-icon">✦</div>
+                        <div>
+                            <strong>ChatCore — independent project</strong>
+                            <small>The developer and project operator do not publish personal contact details on this page.</small>
+                        </div>
+                    </div>
+
+                    <section class="doc-section">
+                        <h3>1. General provisions</h3>
+                        <p>ChatCore is an application for messaging and communication between users. This Agreement establishes the basic rules for using the Service.</p>
+                        <p>By using the Service, creating an account, or installing the application, the User confirms that they have read this document.</p>
+                        <p>If the User disagrees with these terms, they must stop using the Service.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. Registration and accounts</h3>
+                        <ul>
+                            <li>Creating an account may be required to access certain features.</li>
+                            <li>Users must provide accurate registration information.</li>
+                            <li>Users should take reasonable steps to protect their credentials.</li>
+                            <li>Suspected unauthorized access should be reported to the Service operator.</li>
+                        </ul>
+                        <p>Users are responsible for activity carried out through their accounts to the extent permitted by applicable law.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Rules of conduct</h3>
+                        <p>The following activities are prohibited:</p>
+                        <ul>
+                            <li>Using the Service for fraud or other unlawful activities.</li>
+                            <li>Distributing malware or phishing links.</li>
+                            <li>Threatening, harassing, or deliberately disrupting other users.</li>
+                            <li>Infringing intellectual property or other third-party rights.</li>
+                            <li>Attempting unauthorized access to other users' accounts or data.</li>
+                            <li>Disrupting servers, APIs, or other Service components.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Messages and user content</h3>
+                        <p>Users retain rights to content they own and create through ChatCore.</p>
+                        <p>Operating the Service may require the operator to technically process, transmit, and store user content. Such processing should be limited to what is necessary to provide application features.</p>
+                        <p>Users are responsible for the legality and content of the materials they send.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Service availability</h3>
+                        <p>ChatCore is under active development and may receive updates, fixes, and new features. Some features may become temporarily unavailable due to maintenance, network failures, or server infrastructure issues.</p>
+                        <p>Version 0.1.0 is a preliminary release. Errors, instability, and functionality changes may occur.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Intellectual property</h3>
+                        <p>The ChatCore name, branding, logo, design, and original project materials belong to their respective rights holders.</p>
+                        <p>Rights to third-party libraries and components are governed by their own licenses. Use of ChatCore materials beyond what is permitted by law or license requires the relevant rights holder's permission.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. Limitation of liability</h3>
+                        <p>The Service is provided in its current state and within the technical capabilities of the project. The operator does not guarantee uninterrupted operation.</p>
+                        <p>Nothing in this Agreement excludes user rights or operator liability that cannot be limited under applicable law.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Changes to this Agreement</h3>
+                        <p>The operator may update this Agreement. The current version will be published on the official ChatCore website. Material changes should be communicated to users through reasonable means.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Termination</h3>
+                        <p>Users may stop using the application at any time. Account-related and deletion requests should be submitted through available application features or the project's official contact channel.</p>
+                        <p>The actual account and data deletion procedure must reflect the features implemented in ChatCore.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Contact</h3>
+                        <p>For project-related questions, use <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">GitHub Issues</a>. Do not post passwords, tokens, or private messages in public issues.</p>
+                    </section>
+
+                </div>
+            </article>
+
+            <!-- TERMS OF USE -->
+
+            <article class="document" id="terms" hidden>
+
+                <div class="document-top">
+                    <span class="document-label" data-ru="ДОКУМЕНТ 02" data-en="DOCUMENT 02">ДОКУМЕНТ 02</span>
+                    <span class="document-version">ChatCore · v1.0</span>
+                </div>
+
+                <div class="ru">
+
+                    <h2>Условия использования</h2>
+
+                    <p>
+                        Настоящие условия определяют допустимые способы использования ChatCore,
+                        правила доступа к функциям приложения и ограничения для пользователей.
+                    </p>
+
+                    <section class="doc-section">
+                        <h3>1. Назначение Сервиса</h3>
+                        <p>ChatCore — приложение для обмена сообщениями и общения между пользователями. Доступные функции зависят от версии приложения и состояния серверной инфраструктуры.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. Требования к пользователю</h3>
+                        <p>Пользователь должен иметь законное право использовать Сервис и соблюдать применимые требования законодательства.</p>
+                        <p>Если для использования Сервиса несовершеннолетним требуется согласие родителя или законного представителя, такое согласие должно быть получено до начала использования.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Допустимое использование</h3>
+                        <p>Пользователь вправе использовать ChatCore для личного общения и других законных целей в рамках доступных функций приложения.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Запрещённые действия</h3>
+                        <ul>
+                            <li>Распространение вредоносного программного обеспечения.</li>
+                            <li>Рассылка спама и мошеннических сообщений.</li>
+                            <li>Попытки взлома или перегрузки инфраструктуры.</li>
+                            <li>Несанкционированный сбор данных других пользователей.</li>
+                            <li>Выдача себя за другое лицо с целью обмана.</li>
+                            <li>Обход механизмов авторизации и технических ограничений.</li>
+                            <li>Использование автоматизированных средств для злоупотребления функциями Сервиса.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Безопасность</h3>
+                        <p>Пользователь не должен пытаться обходить механизмы авторизации, защиты аккаунтов или технические ограничения ChatCore.</p>
+                        <p>При обнаружении уязвимости или ошибки безопасности рекомендуется сообщить о ней через официальный репозиторий проекта.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Интеллектуальная собственность</h3>
+                        <p>Оригинальные элементы ChatCore охраняются применимым законодательством. Сторонние компоненты могут распространяться на условиях собственных лицензий.</p>
+                        <p>Наличие открытого исходного кода не означает автоматического разрешения использовать все материалы проекта любым способом. Необходимо соблюдать условия опубликованной лицензии.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. Обновления и технические изменения</h3>
+                        <p>Интерфейс, функции и технические требования приложения могут изменяться. Отдельные возможности могут быть добавлены, переработаны или прекращены.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Ограничение доступа</h3>
+                        <p>При нарушении настоящих условий оператор может принять соразмерные меры, включая временное ограничение доступа к функциям или блокировку аккаунта, если такая мера допускается применимым законодательством.</p>
+                        <p>По возможности Пользователю предоставляется объяснение причин ограничения и способ обращения для пересмотра решения.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Модерация и блокировка аккаунтов</h3>
+                        <p>Для поддержания безопасности и соблюдения правил ChatCore оператор может применять меры модерации к аккаунтам пользователей.</p>
+
+                        <p>В зависимости от характера нарушения могут применяться:</p>
+                        <ul>
+                            <li><strong>Предупреждение:</strong> уведомление о нарушении правил.</li>
+                            <li><strong>Временная блокировка:</strong> ограничение доступа на установленный срок.</li>
+                            <li><strong>Постоянная блокировка:</strong> блокировка без установленной даты окончания.</li>
+                            <li><strong>Ограничение функций:</strong> временное отключение отдельных возможностей Сервиса.</li>
+                        </ul>
+
+                        <p>При принятии решения учитываются характер нарушения, его последствия и повторяемость.</p>
+                        <p>По возможности пользователю сообщаются причина блокировки, её продолжительность и порядок подачи обращения для пересмотра решения.</p>
+                        <p>Пользователь вправе обратиться с просьбой пересмотреть блокировку через официальный канал связи ChatCore.</p>
+                        <p>Решения о блокировке должны приниматься уполномоченными администраторами в рамках предоставленных им полномочий.</p>
+
+                        <div class="note">
+                            Администрация должна вести журнал модерации, содержащий сведения о принятом решении, его основании и времени применения. Доступ к журналу должен быть ограничен уполномоченными лицами.
+                        </div>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Сторонние сервисы</h3>
+                        <p>Для работы ChatCore могут использоваться внешние сетевые и инфраструктурные сервисы. Их доступность и условия работы могут не зависеть от оператора ChatCore.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>11. Контакты</h3>
+                        <p>Вопросы и сообщения о нарушениях можно направить через <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">GitHub Issues</a>. Не публикуйте конфиденциальные данные в открытых обращениях.</p>
+                    </section>
+
+                </div>
+
+                <div class="en" hidden>
+
+                    <h2>Terms of Use</h2>
+
+                    <p>These Terms define permitted ways to use ChatCore, access application features, and restrictions for users.</p>
+
+                    <section class="doc-section">
+                        <h3>1. Service purpose</h3>
+                        <p>ChatCore is an application for messaging and communication between users. Available features depend on the application version and server infrastructure.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. User requirements</h3>
+                        <p>Users must have the legal right to use the Service and comply with applicable laws.</p>
+                        <p>Where parental or guardian consent is required for minors, such consent must be obtained before use.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Permitted use</h3>
+                        <p>Users may use ChatCore for personal communication and other lawful purposes within the application's available features.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Prohibited activities</h3>
+                        <ul>
+                            <li>Distributing malware.</li>
+                            <li>Sending spam or fraudulent messages.</li>
+                            <li>Attempting to compromise or overload infrastructure.</li>
+                            <li>Collecting other users' data without authorization.</li>
+                            <li>Impersonating another person for fraudulent purposes.</li>
+                            <li>Bypassing authentication or technical restrictions.</li>
+                            <li>Using automation to abuse Service features.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Security</h3>
+                        <p>Users must not attempt to bypass authentication, account protection, or technical restrictions of ChatCore.</p>
+                        <p>Security vulnerabilities or issues should be reported through the project's official repository.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Intellectual property</h3>
+                        <p>Original ChatCore elements are protected by applicable law. Third-party components may be distributed under their own licenses.</p>
+                        <p>Open-source availability does not automatically grant permission to use all project materials in any manner. The published license must be followed.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. Updates and technical changes</h3>
+                        <p>The application's interface, features, and technical requirements may change. Individual features may be added, modified, or discontinued.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Access restrictions</h3>
+                        <p>If these Terms are violated, the operator may take proportionate measures, including temporary restrictions or account suspension, where permitted by applicable law.</p>
+                        <p>Where possible, users will receive an explanation and a way to request a review.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Moderation and account suspension</h3>
+                        <p>To maintain the safety and integrity of ChatCore, the operator may apply moderation measures to user accounts.</p>
+
+                        <p>Depending on the nature of the violation, measures may include:</p>
+                        <ul>
+                            <li><strong>Warning:</strong> notification of a violation.</li>
+                            <li><strong>Temporary suspension:</strong> access restriction for a specified period.</li>
+                            <li><strong>Permanent suspension:</strong> account access termination without a specified end date.</li>
+                            <li><strong>Feature restrictions:</strong> temporary disabling of specific Service features.</li>
+                        </ul>
+
+                        <p>Decisions may take into account the nature of the violation, its consequences, and whether it has happened repeatedly.</p>
+                        <p>Where possible, users will be informed of the reason, duration, and procedure for requesting a review.</p>
+                        <p>Users may request a review of a suspension through an official ChatCore contact channel.</p>
+                        <p>Moderation decisions must be made by administrators acting within their assigned permissions.</p>
+
+                        <div class="note">
+                            The administration should maintain a moderation log containing the decision, its reason, and the time it was applied. Access to this log should be restricted to authorized personnel.
+                        </div>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Third-party services</h3>
+                        <p>ChatCore may rely on external network and infrastructure services. Their availability and operating conditions may be outside the operator's control.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>11. Contact</h3>
+                        <p>Questions and reports can be submitted through <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">GitHub Issues</a>. Do not post confidential information in public issues.</p>
+                    </section>
+
+                </div>
+            </article>
+
+            <!-- PRIVACY POLICY -->
+
+            <article class="document" id="privacy" hidden>
+
+                <div class="document-top">
+                    <span class="document-label" data-ru="ДОКУМЕНТ 03" data-en="DOCUMENT 03">ДОКУМЕНТ 03</span>
+                    <span class="document-version">ChatCore · v1.0</span>
+                </div>
+
+                <div class="ru">
+
+                    <h2>Политика конфиденциальности</h2>
+
+                    <p>Настоящая политика описывает основные принципы обработки информации при использовании ChatCore.</p>
+
+                    <div class="note warning">
+                        Важно: перед публикацией необходимо сверить этот документ с реальной конфигурацией API, базы данных и инфраструктуры ChatCore. Удалите неподтверждённые категории данных, укажите фактические сроки хранения, провайдеров и правовые основания обработки.
+                    </div>
+
+                    <section class="doc-section">
+                        <h3>1. Оператор и контактная информация</h3>
+                        <p>Проект: <strong>ChatCore — независимый проект.</strong></p>
+                        <p>По вопросам конфиденциальности можно обратиться через <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">официальный репозиторий ChatCore</a>.</p>
+                        <p>Перед публикацией следует определить и указать лицо или организацию, которые фактически отвечают за обработку персональных данных.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. Какие данные могут обрабатываться</h3>
+                        <p>В зависимости от фактически реализованных функций приложение может обрабатывать:</p>
+                        <ul>
+                            <li>Данные аккаунта: адрес электронной почты, имя пользователя и идентификатор аккаунта.</li>
+                            <li>Данные сообщений: текст и другие материалы, отправленные через ChatCore.</li>
+                            <li>Данные сессии: сведения, необходимые для авторизации и поддержания входа в аккаунт.</li>
+                            <li>Технические данные: сведения о версии приложения и технические события, если они записываются инфраструктурой.</li>
+                        </ul>
+                        <p>Этот список необходимо проверить по фактической реализации. Не следует включать категории данных, которые проект не собирает.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Цели обработки</h3>
+                        <p>Информация может использоваться для следующих целей:</p>
+                        <ul>
+                            <li>Создание аккаунта и предоставление доступа к приложению.</li>
+                            <li>Доставка сообщений и работа функций общения.</li>
+                            <li>Поддержание пользовательских сессий.</li>
+                            <li>Обеспечение безопасности и предотвращение злоупотреблений.</li>
+                            <li>Диагностика ошибок и техническая поддержка.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Хранение данных</h3>
+
+                        <p>ChatCore придерживается принципа хранения информации только в течение периода, необходимого для работы Сервиса и выполнения предусмотренных законом обязанностей.</p>
+
+                        <ul>
+                            <li><strong>Активные аккаунты:</strong> хранятся бессрочно, пока пользователь самостоятельно не запросит удаление или не возникнет законное основание для удаления.</li>
+                            <li><strong>Неактивные аккаунты:</strong> не удаляются автоматически только по причине отсутствия активности.</li>
+                            <li><strong>Удаление аккаунта:</strong> после подтверждения запроса данные удаляются в течение 30 календарных дней, если такой срок поддерживается фактической инфраструктурой.</li>
+                            <li><strong>Резервные копии:</strong> могут сохраняться до 90 календарных дней, если это предусмотрено фактической системой резервного копирования.</li>
+                            <li><strong>Технические журналы:</strong> хранятся в течение срока, необходимого для безопасности, диагностики и работы Сервиса.</li>
+                        </ul>
+
+                        <div class="note warning">
+                            Указанные сроки являются планируемыми условиями. Перед публикацией необходимо реализовать их на сервере и проверить фактические сроки хранения данных.
+                        </div>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Передача третьим лицам</h3>
+                        <p>Для работы приложения могут использоваться сторонние поставщики серверной инфраструктуры, сетевых сервисов и других технических компонентов.</p>
+                        <p>Перед публикацией необходимо перечислить фактических поставщиков, которым передаются данные или которые могут получить к ним доступ, а также описать цели и условия такой передачи.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Защита данных</h3>
+                        <p>В Windows-приложении ChatCore токены пользовательской сессии могут храниться с использованием Windows DPAPI.</p>
+                        <p>Это помогает защитить локально сохранённые данные сессии средствами Windows, но само по себе не означает, что сообщения защищены сквозным шифрованием.</p>
+                        <p>Нельзя считать передачу данных или хранение информации полностью защищёнными только на основании использования HTTPS или DPAPI.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. Права пользователей</h3>
+                        <p>В зависимости от применимого законодательства Пользователь может иметь право:</p>
+                        <ul>
+                            <li>Запросить информацию об обработке своих персональных данных.</li>
+                            <li>Потребовать исправления неточных сведений.</li>
+                            <li>Запросить удаление данных в предусмотренных законом случаях.</li>
+                            <li>Ограничить обработку или возразить против неё, если такое право предусмотрено законом.</li>
+                        </ul>
+                        <p>Запросы можно направлять через официальный канал связи ChatCore. Не публикуйте пароли, токены, личную переписку и другие конфиденциальные сведения в открытых GitHub Issues.</p>
+                        <p>До публикации необходимо определить порядок проверки личности заявителя и сроки ответа.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Несовершеннолетние пользователи</h3>
+                        <p>Использование ChatCore несовершеннолетними регулируется требованиями применимого законодательства. Если для обработки данных или принятия условий требуется согласие родителя либо законного представителя, такое согласие должно быть получено в установленном порядке.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Изменения политики</h3>
+                        <p>Политика может обновляться при изменении функций приложения, инфраструктуры или требований законодательства. Дата последнего обновления должна указываться в актуальной редакции документа.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Контакты</h3>
+                        <p>Вопросы по конфиденциальности и обработке данных: <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+                    </section>
+
+                </div>
+
+                <div class="en" hidden>
+
+                    <h2>Privacy Policy</h2>
+
+                    <p>This Policy describes the basic principles of information processing when using ChatCore.</p>
+
+                    <div class="note warning">
+                        Important: before publication, verify this document against the actual ChatCore API, database, and infrastructure configuration. Remove unconfirmed data categories and specify real retention periods, providers, and legal grounds.
+                    </div>
+
+                    <section class="doc-section">
+                        <h3>1. Operator and contact information</h3>
+                        <p>Project: <strong>ChatCore — independent project.</strong></p>
+                        <p>For privacy questions, contact the project through the <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">official ChatCore repository</a>.</p>
+                        <p>Before publication, the person or organization actually responsible for processing personal data must be identified.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>2. Information that may be processed</h3>
+                        <p>Depending on the features actually implemented, the application may process:</p>
+                        <ul>
+                            <li>Account data: email address, username, and account identifier.</li>
+                            <li>Message data: text and other content sent through ChatCore.</li>
+                            <li>Session data: information required for authentication and maintaining account access.</li>
+                            <li>Technical data: application version and technical events, if recorded by the infrastructure.</li>
+                        </ul>
+                        <p>This list must be checked against the actual implementation. Do not include categories of data that the project does not collect.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>3. Purposes of processing</h3>
+                        <p>Information may be used for the following purposes:</p>
+                        <ul>
+                            <li>Creating accounts and providing access to the application.</li>
+                            <li>Delivering messages and operating communication features.</li>
+                            <li>Maintaining user sessions.</li>
+                            <li>Security and abuse prevention.</li>
+                            <li>Error diagnosis and technical support.</li>
+                        </ul>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>4. Data retention</h3>
+                        <p>ChatCore aims to retain information only for as long as necessary to operate the Service and meet applicable legal obligations.</p>
+                        <ul>
+                            <li><strong>Active accounts:</strong> retained indefinitely until the user requests deletion or a lawful ground for deletion arises.</li>
+                            <li><strong>Inactive accounts:</strong> not automatically deleted solely due to inactivity.</li>
+                            <li><strong>Account deletion:</strong> following confirmation of a request, data is deleted within 30 calendar days if supported by the actual infrastructure.</li>
+                            <li><strong>Backups:</strong> may be retained for up to 90 calendar days if provided for by the actual backup system.</li>
+                            <li><strong>Technical logs:</strong> retained for the period necessary for security, diagnostics, and Service operation.</li>
+                        </ul>
+                        <div class="note warning">
+                            These periods are planned terms. Before publication, they must be implemented on the server and the actual retention periods verified.
+                        </div>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>5. Third-party providers</h3>
+                        <p>The application may rely on third-party infrastructure providers, network services, and other technical components.</p>
+                        <p>Before publication, list the actual providers that receive data or may access it, together with the purposes and conditions of such access.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>6. Data security</h3>
+                        <p>The ChatCore Windows application may store user session tokens using Windows DPAPI.</p>
+                        <p>This helps protect locally stored session data using Windows security features, but does not by itself mean that messages are protected by end-to-end encryption.</p>
+                        <p>Data transmission or storage should not be considered completely secure solely because HTTPS or DPAPI is used.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>7. User rights</h3>
+                        <p>Depending on applicable law, users may have the right to:</p>
+                        <ul>
+                            <li>Request information about the processing of their personal data.</li>
+                            <li>Request correction of inaccurate information.</li>
+                            <li>Request deletion of data where legally applicable.</li>
+                            <li>Restrict or object to processing where such rights are provided by law.</li>
+                        </ul>
+                        <p>Requests may be submitted through an official ChatCore contact channel. Do not post passwords, tokens, private messages, or other confidential information in public GitHub Issues.</p>
+                        <p>Before publication, the identity verification procedure and response periods should be specified.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>8. Minors</h3>
+                        <p>The use of ChatCore by minors is subject to applicable legal requirements. Where parental or guardian consent is required for data processing or acceptance of these terms, it must be obtained as required by law.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>9. Policy changes</h3>
+                        <p>This Policy may be updated when application features, infrastructure, or legal requirements change. The current version should display its latest update date.</p>
+                    </section>
+
+                    <section class="doc-section">
+                        <h3>10. Contact</h3>
+                        <p>Privacy and data processing questions: <a href="https://github.com/leonidzarenko325-rgb/ChatCore/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+                    </section>
+
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap footer-row">
+
+            <div class="footer-brand">
+                <span class="footer-logo">C</span>
+                ChatCore
+                <span style="font:400 10px 'DM Sans';color:#82798e">© 2026</span>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
+                <a href="https://github.com/leonidzarenko325-rgb/ChatCore" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/leonidzarenko325-rgb/ChatCore/releases" target="_blank" rel="noopener" data-ru="Релизы" data-en="Releases">Релизы</a>
+            </div>
+
+            <span data-ru="ChatCore — независимый проект."
+                  data-en="ChatCore — an independent project.">
+                ChatCore — независимый проект.
+            </span>
+
+        </div>
+    </footer>
+
+    <script>
+(()=>{
+         'use strict';
+
+         const $=(selector,root=document)=>root.querySelector(selector);
+         const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+
+         const languageKey='chatcore-language';
+
+         function getSavedLanguage(){
+          try{
+           const saved=localStorage.getItem(languageKey);
+
+           if(saved==='ru'||saved==='en'){
+            return saved;
+           }
+          }catch(error){
+           // localStorage may be unavailable.
+          }
+
+          return (navigator.language||'ru').toLowerCase().startsWith('ru')
+           ?'ru'
+           :'en';
+         }
+
+         let lang=getSavedLanguage();
+
+         const validIds=['agreement','terms','privacy'];
+
+         function setLanguage(next){
+          lang=next;
+
+          try{
+           localStorage.setItem(languageKey,lang);
+          }catch(error){
+           // The page still works without persistent language storage.
+          }
+
+          document.documentElement.lang=lang;
+
+          document.title=lang==='ru'
+           ?'ChatCore — правовая информация'
+           :'ChatCore — Legal Information';
+
+          $$('[data-ru][data-en]').forEach(element=>{
+           element.textContent=element.dataset[lang];
+          });
+
+          $$('.ru').forEach(element=>{
+           element.hidden=lang!=='ru';
+          });
+
+          $$('.en').forEach(element=>{
+           element.hidden=lang!=='en';
+          });
+
+          const langBtn=$('#langBtn');
+
+          if(langBtn){
+           langBtn.textContent=lang==='ru'?'EN':'RU';
+
+           langBtn.setAttribute(
+            'aria-label',
+            lang==='ru'
+             ?'Switch to English'
+             :'Переключить на русский'
+           );
+          }
+         }
+
+         function showDocument(id,updateHash=true){
+          if(!validIds.includes(id)){
+           id='agreement';
+          }
+
+          $$('.document').forEach(element=>{
+           element.hidden=element.id!==id;
+          });
+
+          $$('.doc-tab').forEach(button=>{
+           const active=button.dataset.doc===id;
+
+           button.classList.toggle('active',active);
+           button.setAttribute('aria-pressed',String(active));
+          });
+
+          if(updateHash){
+           try{
+            history.replaceState(null,'','#'+id);
+           }catch(error){
+            // Navigation remains functional without history updates.
+           }
+          }
+
+          window.scrollTo({
+           top:0,
+           behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ?'auto'
+            :'smooth'
+          });
+         }
+
+         const langBtn=$('#langBtn');
+
+         if(langBtn){
+          langBtn.addEventListener('click',()=>{
+           setLanguage(lang==='ru'?'en':'ru');
+          });
+         }
+
+         $$('.doc-tab').forEach(button=>{
+          button.addEventListener('click',()=>{
+           showDocument(button.dataset.doc);
+          });
+         });
+
+         let initial='agreement';
+
+         try{
+          initial=location.hash.replace('#','');
+         }catch(error){
+          // Default document will be displayed.
+         }
+
+         showDocument(
+          validIds.includes(initial)?initial:'agreement',
+          false
+         );
+
+         setLanguage(lang);
+
+})();
+    </script>
+
+</body>
+</html>
