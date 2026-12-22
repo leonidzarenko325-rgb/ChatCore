@@ -91,6 +91,10 @@ Thank you for supporting the project!
 
 See the `LICENSE` file for license information.
 
+## 📋 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+
 ---
 
 **ChatCore — Your conversations, your space.** 💜
