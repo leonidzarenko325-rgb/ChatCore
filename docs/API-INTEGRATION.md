@@ -39,7 +39,7 @@ Email delivery must be configured in Worker environment variables: `EMAIL_API_UR
 
 ## Expected response data
 
-Registration responds with `email_verification_required: true` and a user object, but no access token. Email verification returns `tokens.access_token` and the user object. The client reads the nested `access_token` and opens the session only after verification. Login returns tokens in the same nested `tokens` object. The response reader accepts common aliases for session tokens and user fields.
+Registration responds with `email_verification_required: false`, a user object, and `tokens.access_token`. The client signs in immediately after registration. Email verification can be requested later from account settings. Login returns tokens in the same nested `tokens` object. The response reader accepts common aliases for session tokens and user fields.
 
 ## Realtime
 
