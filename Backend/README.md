@@ -56,7 +56,7 @@ Never commit secrets or API keys to the repository.
 5. Prepare the database schema.
 6. Deploy the Worker.
 
-**Note:** Database migrations and deployment configuration are not included in this repository yet.
+**Note:** Database migrations and deployment configuration are not included yet.
 
 ## Storage
 
@@ -64,7 +64,18 @@ File uploads are currently disabled. The storage endpoint only reports configura
 
 ## Project Structure
 
-```text
-Backend/
-├── worker.js
-└── README.md
+    Backend/
+    ├── worker.js
+    └── README.md
+
+## Contributing
+
+Contributions are welcome! Please read the repository's `CONTRIBUTING.md`.
+
+## License
+
+See the root `LICENSE.md`.
+
+---
+
+Part of [ChatCore](https://github.com/leonidzarenko325-rgb/ChatCore).
