@@ -1,4 +1,5 @@
 # These are supported funding model platforms
 
 github: leonidzarenko325-rgb
-# custom: ['https://www.donationalerts.com/r/iphone11core']
+custom:
+  - "https://www.donationalerts.com/r/iphone11core"
