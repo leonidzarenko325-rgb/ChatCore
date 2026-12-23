@@ -1,6 +1,7 @@
+
 # ChatCore for Windows 💜
 
-**ChatCore** is a modern desktop messaging application for Windows, built with C#, WPF and .NET 10.
+**ChatCore** is a modern desktop messaging application for Windows, built with C#, Windows Presentation Foundation (WPF) and .NET 10.
 
 **Version:** 0.2.0  
 **Platform:** Windows 10 / Windows 11 (x64)
@@ -38,8 +39,7 @@
 ## 🛠️ Technologies
 
 - C# / .NET 10
-- WinUI 3
-- Windows App SDK 1.8
+- Windows Presentation Foundation (WPF)
 - HttpClient
 - System.Text.Json
 - ClientWebSocket
@@ -81,15 +81,13 @@ Found a bug or have an idea?
 
 ## ❤️ Support ChatCore
 
-If you enjoy ChatCore and want to support its development, you can make a voluntary donation:
+If you enjoy ChatCore and want to support its development, you can find the project's support link below:
 
-[Donate via DonationAlerts](https://www.donationalerts.com/r/iphone11core)
-
-Thank you for supporting the project!
+[Support ChatCore via DonationAlerts](https://www.donationalerts.com/r/iphone11core)
 
 ## 📄 License
 
-See the `LICENSE` file for license information.
+See [LICENSE.md](LICENSE.md) for license information.
 
 ## 📋 Changelog
 
