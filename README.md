@@ -1,6 +1,6 @@
 # ChatCore for Windows 💜
 
-**ChatCore** is a modern desktop messaging application for Windows, built with C#, WinUI 3 and .NET 10.
+**ChatCore** is a modern desktop messaging application for Windows, built with C#, WPF and .NET 10.
 
 **Version:** 0.2.0  
 **Platform:** Windows 10 / Windows 11 (x64)
