@@ -1,6 +1,7 @@
+
 # ChatCore для Windows 💜
 
-**ChatCore** — современное настольное приложение для обмена сообщениями на Windows, разработанное с использованием C#, WinUI 3 и .NET 10.
+**ChatCore** — современное настольное приложение для обмена сообщениями на Windows, разработанное с использованием C#, Windows Presentation Foundation (WPF) и .NET 10.
 
 **Версия:** 0.2.0  
 **Платформа:** Windows 10 / Windows 11 (x64)
@@ -38,8 +39,7 @@
 ## 🛠️ Используемые технологии
 
 - C# / .NET 10
-- WinUI 3
-- Windows App SDK 1.8
+- Windows Presentation Foundation (WPF)
 - HttpClient
 - System.Text.Json
 - ClientWebSocket
@@ -81,15 +81,13 @@ Cloudflare Worker развёртывается отдельно от этого 
 
 ## ❤️ Поддержать ChatCore
 
-Если вам нравится ChatCore и вы хотите поддержать его развитие, вы можете отправить добровольное пожертвование:
+Информация о поддержке проекта доступна по ссылке:
 
-[Поддержать через DonationAlerts](https://www.donationalerts.com/r/iphone11core)
-
-Спасибо за поддержку проекта!
+[Поддержать ChatCore через DonationAlerts](https://www.donationalerts.com/r/iphone11core)
 
 ## 📄 Лицензия
 
-Информация о лицензии находится в файле `LICENSE`.
+Информация о лицензии находится в файле [LICENSE.md](LICENSE.md).
 
 ## 📋 История изменений
 
