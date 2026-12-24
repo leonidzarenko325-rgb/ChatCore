@@ -79,6 +79,8 @@ Found a bug or have an idea?
 
 [Open an issue on GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
 
+Follow ChatCore on X: [@ChatCoreProject](https://x.com/ChatCoreProject).
+
 ## ❤️ Support ChatCore
 
 If you enjoy ChatCore and want to support its development, you can find the project's support link below:
