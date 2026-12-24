@@ -79,6 +79,8 @@ Cloudflare Worker развёртывается отдельно от этого 
 
 [Создайте Issue на GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
 
+Следите за новостями ChatCore в X: [@ChatCoreProject](https://x.com/ChatCoreProject).
+
 ## ❤️ Поддержать ChatCore
 
 Информация о поддержке проекта доступна по ссылке:
