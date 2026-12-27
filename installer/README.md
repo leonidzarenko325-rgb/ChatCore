@@ -1,4 +1,4 @@
-# ChatCore Installer 0.2.0
+# ChatCore Installer 0.3.0
 
 `Build-Installer.bat` publishes `ChatCore` as a self-contained Windows x64 WPF application and creates `installer-output\ChatCoreInstaller.exe`.
 
@@ -6,12 +6,12 @@
 
 - Windows 10 version 1809 or newer, or Windows 11.
 - .NET 10 SDK with WPF targeting pack (Visual Studio 2026 or compatible).
-- Inno Setup 6.
+- Inno Setup 7 or 6.
 
 ## Build
 
 1. Open `ChatCore.sln` and restore NuGet packages, or ensure the .NET SDK can restore them.
-2. Install Inno Setup 6.
+2. Install Inno Setup 7 or 6.
 3. Run `Build-Installer.bat` from the project root.
 4. Find the installer at `installer-output\ChatCoreInstaller.exe`.
 

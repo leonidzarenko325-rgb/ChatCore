@@ -34,6 +34,7 @@ internal static class ApiRoutes
     ];
 
     public const string Chats = "/api/v1/chats";
+    public const string Channels = "/api/v1/channels";
     public static readonly string[] SearchUsers =
     [
         "/api/v1/users/search",

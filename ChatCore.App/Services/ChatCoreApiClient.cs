@@ -29,7 +29,7 @@ internal sealed class ChatCoreApiClient : IDisposable
             Timeout = TimeSpan.FromSeconds(25)
         };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ChatCore-Windows/0.2.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ChatCore-Windows/0.3.0");
     }
 
     public void SetAccessToken(string? token) => _accessToken = token;
@@ -163,6 +163,36 @@ internal sealed class ChatCoreApiClient : IDisposable
             throw new ChatCoreApiException("Сервер не вернул идентификатор чата.");
         return id;
     }
+
+
+    public async Task<JsonDocument> GetChannelsAsync(CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Get, "/api/v1/channels", null, true, ct);
+
+    public async Task<JsonDocument> CreateChannelAsync(string name, string description, CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Post, "/api/v1/channels", new { name, description, is_public = true }, true, ct);
+
+    public async Task<JsonDocument> SubscribeChannelAsync(string channelId, bool subscribe, CancellationToken ct = default) =>
+        await SendJsonAsync(subscribe ? HttpMethod.Post : HttpMethod.Delete,
+            $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/subscribe", null, true, ct);
+
+    public async Task<JsonDocument> GetChannelPostsAsync(string channelId, CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Get, $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/posts", null, true, ct);
+
+    public async Task<JsonDocument> PublishChannelPostAsync(string channelId, string text, CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Post, $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/posts", new { text }, true, ct);
+
+    public async Task<JsonDocument> ReactToChannelPostAsync(string channelId, string postId, string reaction, bool add, CancellationToken ct = default) =>
+        await SendJsonAsync(add ? HttpMethod.Post : HttpMethod.Delete,
+            $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/posts/{Uri.EscapeDataString(postId)}/reactions",
+            new { reaction }, true, ct);
+
+    public async Task<JsonDocument> GetChannelCommentsAsync(string channelId, string postId, CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Get,
+            $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/posts/{Uri.EscapeDataString(postId)}/comments", null, true, ct);
+
+    public async Task<JsonDocument> AddChannelCommentAsync(string channelId, string postId, string text, CancellationToken ct = default) =>
+        await SendJsonAsync(HttpMethod.Post,
+            $"/api/v1/channels/{Uri.EscapeDataString(channelId)}/posts/{Uri.EscapeDataString(postId)}/comments", new { text }, true, ct);
 
     private async Task<JsonDocument> SendWithFallbackAsync(
         HttpMethod method,

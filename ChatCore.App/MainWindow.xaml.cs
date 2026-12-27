@@ -839,7 +839,9 @@ public partial class MainWindow : Window
     private void ChannelsButton_Click(object sender, RoutedEventArgs e)
     {
         SetNavigationSelection(ChannelsButton);
-        ShowInfo(_isEnglish ? "Channels are planned for a later release." : "Каналы появятся в следующих версиях.");
+        var window = new ChannelsWindow(_api) { Owner = this };
+        window.ShowDialog();
+        SetNavigationSelection(ChatsButton);
     }
 
     private void SetNavigationSelection(Button selected)

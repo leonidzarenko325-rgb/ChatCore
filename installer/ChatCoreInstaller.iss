@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.3.0"
 #endif
 
 #define AppName "ChatCore"
@@ -16,7 +16,7 @@ DefaultDirName={autopf}\ChatCore
 DefaultGroupName=ChatCore
 DisableProgramGroupPage=yes
 OutputDir=..\installer-output
-OutputBaseFilename=ChatCoreInstaller
+OutputBaseFilename=ChatCoreInstaller-{#AppVersion}
 SetupLogging=yes
 Compression=lzma2
 SolidCompression=yes
