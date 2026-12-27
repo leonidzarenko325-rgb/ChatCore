@@ -1,45 +1,109 @@
-# ChatCore Windows 0.1.0 — project update
+# ChatCore 0.3.0 --- Patch Notes
 
-## Registration and authentication
+**Status:** Unreleased development notes\
+**Target platform:** Windows 10/11 x64\
+**Framework:** .NET 10\
+**UI:** WPF
 
-- Aligned the registration request with `worker.js`: `email`, `username`, `password`, `display_name`.
-- Matched the Worker validation rules: username `3–24` characters (`a-z`, `0-9`, `_`) and password `10–128` characters.
-- Added the email verification screen for the six-digit code returned by the Worker flow.
-- Added resend-code support using `/api/v1/auth/resend-verification`.
-- The client now opens a session only after email verification, using the nested `tokens.access_token` response.
+## Overview
 
-## Branding and packaging
+This development update documents work planned or associated with the
+ChatCore 0.3.0 codebase. It is not a statement that all changes have
+been built, deployed or verified in production.
 
-- Added the two-overlapping-speech-bubbles icon as `ChatCore.App/Assets/ChatCore.ico` in multiple resolutions.
-- Connected the icon to the executable, window title bar, taskbar and Inno Setup shortcuts; added the matching in-app image asset.
-- Kept the project unpackaged: `WindowsPackageType=None`. MSIX tooling is not enabled; the optional installer remains an Inno Setup EXE.
-- Preserved the existing WinUI 3 / .NET 10 solution and dark-purple design.
+## Channels
 
-## Validation performed
+The 0.3.0 development scope covers:
 
-- Checked the Worker authentication routes and request/response fields against the included `worker.js`.
-- Checked XAML and project XML well-formedness, XAML event-handler names, icon resources and `worker.js` syntax.
-- A Windows/.NET build was not run in this environment because the .NET SDK and Windows App SDK build environment are not installed here. Build and live email/API tests remain to be run in Visual Studio on Windows.
+-   Creating channels.
+-   Subscribing to channels.
+-   Publishing channel posts.
+-   Reacting to publications.
+-   Commenting on publications.
+-   Connecting channel operations to the Cloudflare Worker backend.
 
-## Optional email verification and auth UI refresh
+The client and server implementations must use matching API routes and
+data contracts. Backend functionality must be deployed and tested
+separately.
 
-- Registration no longer fails when an email provider is absent.
-- When a provider is configured, sending the verification code is best-effort; delivery failure does not block account creation.
-- Registration now creates a session and returns access/refresh tokens immediately.
-- Login accepts accounts with unverified email addresses.
-- Existing email verification and resend endpoints remain available.
-- Windows client signs in immediately after registration and explains that email verification is optional.
-- Refreshed the authentication panel spacing, typography, contrast, controls, and added a bilingual optional-verification note.
+## Build and dependency corrections
 
-Validation: `node --check worker.js` passed; XAML XML parsing passed. A .NET/WinUI build was not run because the packaging environment does not have the .NET SDK installed.
+### CS0191 --- readonly field assignment
 
+`ChannelsWindow.cs` previously reported assignments to `_subscribe` and
+`_publish` where the fields were declared `readonly`.
 
-## Main interface and icon refresh
+If these fields are assigned outside the constructor or field
+initializer, remove the `readonly` modifier. Keep them `readonly` only
+if all assignments occur in an allowed initialization location.
 
-- Replaced text-symbol navigation and action icons with Segoe MDL2 Assets glyphs, available on supported Windows 10 and Windows 11 versions.
-- Added tooltips to the icon-only navigation rail.
-- Added a clear selected state for Chats, Contacts, and Channels navigation.
-- Refined the application shell proportions, header/search field, chat list spacing, message bubbles, and composer surface.
-- Kept the existing event handlers, API flows, bilingual strings, and optional email-verification behavior.
+### NU1510 --- ProtectedData package reference
 
-Validation: XAML XML parsing passed. A full WinUI build still needs to be run in Visual Studio on Windows.
+The explicit `System.Security.Cryptography.ProtectedData` package
+reference may be unnecessary for the target framework and can trigger
+NU1510.
+
+Remove the redundant package reference when the target framework
+provides the required API. Do not remove DPAPI functionality from the
+application code merely to silence the warning.
+
+## Installer
+
+The installer build script should:
+
+-   Use a single application version value (`0.3.0`).
+-   Search for `ISCC.exe` in PATH.
+-   Check standard Inno Setup 7 installation directories first.
+-   Fall back to Inno Setup 6 when available.
+-   Verify required project and installer script files before building.
+-   Check the published executable before invoking the installer
+    compiler.
+-   Return a non-zero exit code when a required step fails.
+
+The installer script must reference the actual executable name produced
+by the project publish configuration. Confirm that name from the project
+file and publish output rather than assuming it.
+
+## Backend and deployment
+
+The Windows application and Cloudflare Worker are deployed separately.
+
+Before treating channel functionality as production-ready, verify:
+
+1.  Worker routes and request/response contracts.
+2.  Required D1 schema and migrations, if D1 is used.
+3.  Authentication and authorization for channel operations.
+4.  Subscription and publication persistence.
+5.  Reactions and comments.
+6.  WebSocket or other real-time updates, where applicable.
+7.  Error handling for unavailable or unauthorized operations.
+
+## Verification status
+
+Do not mark a build or test as successful unless it has actually been
+run.
+
+Recommended checks:
+
+``` bash
+dotnet restore
+dotnet build -c Release
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+Then test the installer on a clean Windows 10/11 x64 environment and
+verify the client against the deployed Worker backend.
+
+## Compatibility
+
+-   Windows 10/11 x64.
+-   .NET 10.
+-   WPF.
+-   Inno Setup 7 preferred; Inno Setup 6 fallback where supported by the
+    installer script.
+
+## Important
+
+These notes are documentation for the 0.3.0 development target. Confirm
+the current repository state, build output and deployed backend before
+publishing a release.
