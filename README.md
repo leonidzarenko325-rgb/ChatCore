@@ -1,100 +1,174 @@
+# ChatCore
 
-# ChatCore for Windows 💜
+**ChatCore** is a modern Windows messenger built with C#, WPF and .NET
+10.
 
-**ChatCore** is a modern desktop messaging application for Windows, built with C#, Windows Presentation Foundation (WPF) and .NET 10.
+The project aims to provide a clean, reliable and extensible messaging
+experience with private conversations, real-time communication and a
+Cloudflare Worker backend.
 
-**Version:** 0.2.0  
-**Platform:** Windows 10 / Windows 11 (x64)
+-   Website: https://chatcore.pages.dev/
+-   GitHub: https://github.com/leonidzarenko325-rgb/ChatCore
+-   X: https://x.com/ChatCoreProject
 
-[Русская версия](README_RU.md)
+## Project status
 
-## ✨ Features
+-   Version: 0.3.0
+-   Platform: Windows 10/11 x64
+-   Framework: .NET 10
+-   UI: WPF
+-   Status: Development
 
-- User registration and authentication.
-- Optional email verification.
-- Persistent sessions with Windows DPAPI token protection.
-- Chat list and message history.
-- Private text conversations.
-- User search and direct conversations.
-- Real-time messaging via WebSocket.
-- Online presence indicators.
-- Light and dark themes.
-- English and Russian interface.
-- Network and authentication error handling.
+> Version 0.3.0 documentation describes the development target.
+> Backend-dependent features require the corresponding Cloudflare Worker
+> configuration and deployment.
 
-## 📥 Installation
+## Features
 
-1. Visit the [GitHub Releases](https://github.com/leonidzarenko325-rgb/ChatCore/releases) page.
-2. Download `ChatCoreInstaller.exe` from the latest release.
-3. Run the installer.
-4. Follow the installation wizard.
-5. Launch ChatCore.
+The project includes or is being developed with:
 
-## 💻 System Requirements
+-   User registration and authentication.
+-   Optional email verification.
+-   Persistent sessions with Windows DPAPI protection.
+-   Private conversations.
+-   Chat list and message history.
+-   User search and direct conversations.
+-   Real-time communication through WebSockets.
+-   Online presence.
+-   Light and dark themes.
+-   English and Russian localization.
+-   Error handling and API communication.
 
-- Windows 10 version 1809 or newer.
-- Windows 11.
-- 64-bit x64 processor.
+### Channels
 
-## 🛠️ Technologies
+The 0.3.0 development scope includes channel functionality:
 
-- C# / .NET 10
-- Windows Presentation Foundation (WPF)
-- HttpClient
-- System.Text.Json
-- ClientWebSocket
-- Windows DPAPI
+-   Channel creation.
+-   Channel subscriptions.
+-   Channel publications.
+-   Reactions.
+-   Comments.
+-   Cloudflare Worker integration.
 
-## 🌐 Backend and API
+Channel functionality depends on the corresponding backend
+implementation and deployment.
 
-ChatCore uses a Cloudflare Worker backend for authentication, messaging and real-time communication.
+## Technology stack
 
-The API client is located at:
+### Windows application
 
-`ChatCore.App/Services/ChatCoreApiClient.cs`
+-   C#
+-   WPF
+-   .NET 10
+-   HttpClient
+-   System.Text.Json
+-   ClientWebSocket
+-   Windows DPAPI
 
-API routes are defined in:
+### Backend
 
-`ChatCore.App/Services/ApiRoutes.cs`
+-   Cloudflare Workers
+-   Cloudflare D1 (where configured)
+-   HTTP API
+-   WebSocket communication
 
-The Cloudflare Worker backend is deployed separately from this repository.
+The backend is deployed separately from the Windows application.
 
-## 🔒 Security
+## Requirements
 
-- Session tokens are protected using Windows DPAPI.
-- HTTPS/WSS certificate validation remains enabled.
-- Never commit API secrets, private tokens or signing keys.
+-   Windows 10 (version 1809 or later) or Windows 11.
+-   x64 processor.
+-   .NET 10 runtime, if not included in the published application.
 
-## 🚧 Planned Features
+## Building from source
 
-- File attachments.
-- Voice and video calls.
-- Group administration.
-- Channels and bots.
-- Extended friends system.
+1.  Install the .NET 10 SDK.
 
-## 🐛 Feedback and Support
+2.  Clone the repository:
 
-Found a bug or have an idea?
+    ``` bash
+    git clone https://github.com/leonidzarenko325-rgb/ChatCore.git
+    ```
 
-[Open an issue on GitHub](https://github.com/leonidzarenko325-rgb/ChatCore/issues).
+3.  Open the solution in Visual Studio or use the .NET CLI.
 
-Follow ChatCore on X: [@ChatCoreProject](https://x.com/ChatCoreProject).
+4.  Restore dependencies:
 
-## ❤️ Support ChatCore
+    ``` bash
+    dotnet restore
+    ```
 
-If you enjoy ChatCore and want to support its development, you can find the project's support link below:
+5.  Build the project:
 
-[Support ChatCore via DonationAlerts](https://www.donationalerts.com/r/iphone11core)
+    ``` bash
+    dotnet build
+    ```
 
-## 📄 License
+6.  Publish for Windows x64:
 
-See [LICENSE.md](LICENSE.md) for license information.
+    ``` bash
+    dotnet publish -c Release -r win-x64 --self-contained true
+    ```
 
-## 📋 Changelog
+## Installer
 
-See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+The repository includes an installer build script. The script is
+intended to locate Inno Setup Compiler (`ISCC.exe`) through the system
+PATH and standard installation directories.
 
----
+Inno Setup 7 is preferred. Inno Setup 6 may also be used if available.
 
-**ChatCore — Your conversations, your space.** 💜
+Run:
+
+``` bat
+Build-Installer.bat
+```
+
+## Contributors
+
+ChatCore welcomes contributors interested in developing the project.
+
+Current contribution areas include:
+
+-   C# / WPF development.
+-   Rust development.
+-   Android development.
+-   iOS development.
+-   macOS development.
+-   Quality assurance and testing.
+
+See the contributors discussion:
+
+https://github.com/leonidzarenko325-rgb/ChatCore/discussions/8
+
+## Contributing
+
+Contributions, bug reports and feature suggestions are welcome.
+
+Before submitting changes:
+
+1.  Check existing issues and discussions.
+2.  Keep the existing application architecture intact.
+3.  Avoid replacing working functionality with placeholders.
+4.  Test your changes where possible.
+5.  Describe the changes clearly in your pull request.
+
+## Roadmap
+
+Planned and ongoing development areas include:
+
+-   Further channel improvements.
+-   Group conversations and administration.
+-   File attachments.
+-   Voice and video communication.
+-   Extended contacts and friends system.
+-   Bots and integrations.
+-   Additional platform support.
+
+## License
+
+See the repository for license information.
+
+------------------------------------------------------------------------
+
+**ChatCore --- messaging without unnecessary complexity.**
