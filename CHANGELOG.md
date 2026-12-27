@@ -2,39 +2,63 @@
 
 All notable changes to ChatCore are documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on Keep a Changelog. Version entries describe
+project development and should not be interpreted as confirmation that
+every feature is deployed in production.
 
-## [0.2.0] - 2026-12-22
-
-### Changed
-- Refreshed the Windows application design.
-- Improved visual consistency across the application.
-- Updated the overall desktop experience.
-
-### Maintained
-- User registration and authentication.
-- Real-time messaging via WebSocket.
-- Russian and English interface.
-- Light and dark themes.
-- Windows DPAPI session protection.
-
-## [0.1.0] - TBD
+## \[0.3.0\] - 27.12.26
 
 ### Added
-- Initial pre-release of ChatCore for Windows.
-- User registration and authentication.
-- Optional email verification.
-- Persistent sessions with Windows DPAPI token protection.
-- Chat list and message history.
-- Text messaging.
-- User search and direct conversations.
-- Real-time messaging and online presence via WebSocket.
-- Light and dark themes.
-- Russian and English interface.
-- Network and authentication error handling.
 
----
+-   Development scope for channels.
+-   Channel creation and subscription workflows.
+-   Channel publications, reactions and comments.
+-   Documentation for contributor recruitment areas.
+-   Installer build-script compatibility work targeting Inno Setup 7,
+    with Inno Setup 6 fallback.
 
-[0.2.0]: https://github.com/leonidzarenko325-rgb/ChatCore/releases/tag/v0.2.0
-[0.1.0]: https://github.com/leonidzarenko325-rgb/ChatCore/releases/tag/v0.1.0
+### Changed
+
+-   Documentation updated for the 0.3.0 development target.
+-   Build and setup guidance clarified for Windows x64 and .NET 10.
+
+### Fixed
+
+-   Documented correction for `CS0191` assignments to `_subscribe` and
+    `_publish` in `ChannelsWindow.cs`: fields assigned outside their
+    constructor/initializer must not be `readonly`.
+-   Documented removal of the unnecessary
+    `System.Security.Cryptography.ProtectedData` package reference
+    (`NU1510`) while retaining use of the Windows DPAPI API where
+    required.
+
+### Notes
+
+-   Backend-dependent channel functionality requires matching Cloudflare
+    Worker configuration and deployment.
+-   A successful Windows build and end-to-end backend verification must
+    be confirmed in the target development environment.
+
+## \[0.2.0\] - Previous development version
+
+### Included
+
+-   User registration and authentication.
+-   Optional email verification.
+-   Persistent sessions using Windows DPAPI.
+-   Private conversations and chat history.
+-   User search and direct conversations.
+-   WebSocket-based real-time communication.
+-   Online presence.
+-   Light and dark themes.
+-   English and Russian localization.
+-   Cloudflare Worker backend integration.
+
+## \[0.1.0\] - Initial development
+
+### Included
+
+-   Initial application structure and user interface.
+-   Authentication flow development.
+-   Initial backend communication.
+-   Early project branding and navigation work.
