@@ -1,81 +1,257 @@
 # ChatCore Backend
 
-Backend service for **ChatCore**, powered by Cloudflare Workers.
+The ChatCore backend powers authentication, messaging, channels, user management, and real-time communication.
+
+It is built using **Cloudflare Workers**, **Cloudflare D1**, and **Durable Objects**.
 
 ## Overview
 
-- **Runtime:** Cloudflare Workers
-- **API version:** 2.0.0
-- **Database:** Cloudflare D1
-- **Real-time:** WebSockets and Durable Objects
-- **Authentication:** JWT
+| Component | Technology |
+|---|---|
+| Backend runtime | Cloudflare Workers |
+| Database | Cloudflare D1 |
+| Real-time communication | WebSockets |
+| Stateful connections | Durable Objects |
+| Desktop client | WPF / .NET 10 |
+| API version | 2.1.0 |
 
 ## Features
 
-- User registration and authentication
-- Email verification and password recovery
-- User profiles and privacy settings
-- Contacts, friend requests, and blocking
-- Private and group chats
-- Messaging, editing, deletion, and reactions
-- Read states and online presence
-- Device and session management
+### Authentication and Security
+
+- User registration and login.
+- JWT-based authentication.
+- Short-lived access tokens.
+- Refresh token support.
+- Password hashing using PBKDF2-SHA256.
+- Email verification support.
+- Password recovery.
+- Session management.
+- Privacy settings.
+
+### Messaging
+
+- Private chats.
+- Group chats.
+- Message sending and retrieval.
+- Message editing and deletion.
+- Message reactions.
+- Real-time communication.
+
+### Channels
+
+- Channel creation and management.
+- Channel subscriptions.
+- Channel publications.
+- Publication reactions.
+- Comments.
+- Channel administration.
+
+### Real-time Infrastructure
+
+- WebSocket connections.
+- Chat room management.
+- User connection tracking.
+- Presence events.
+- Typing indicators.
+
+## Architecture
+
+The backend consists of the following components:
+
+| Component | Description |
+|---|---|
+| Cloudflare Worker | Handles HTTP API requests and routing |
+| D1 | Stores application data |
+| ChatRoom | Manages real-time chat rooms |
+| UserConnection | Manages user connections and presence |
+
+Durable Objects provide stateful coordination for real-time communication.
+
+## Repository Structure
+
+```text
+Backend/
+├── worker.js
+├── README.md
+├── DEPLOYMENT.md
+├── wrangler.toml
+└── migrations/
+    └── (versioned SQL migrations)
+```
+
+- `worker.js` — backend implementation.
+- `wrangler.toml` — Cloudflare Worker configuration.
+- `DEPLOYMENT.md` — deployment and database setup instructions.
+- `migrations/` — versioned D1 schema migrations.
+
+## API
+
+The backend exposes versioned REST API endpoints under:
+
+```text
+/api/v1/
+```
+
+The API covers:
+
+- Authentication.
+- User profiles.
+- Privacy settings.
+- Chats and messages.
+- Reactions.
+- Channels and subscriptions.
+- Comments.
+- Real-time communication.
+
+For endpoint details, request formats, authentication requirements, and response examples, see:
+
+**[API Integration Documentation](../docs/API-INTEGRATION.md)**
 
 ## Configuration
 
-The Worker requires the following Cloudflare bindings:
+The Worker requires Cloudflare bindings and environment configuration.
 
-| Binding | Description |
+### Required bindings
+
+| Binding | Type |
 |---|---|
-| `DB` | D1 database |
-| `CHAT_ROOMS` | Chat connections |
-| `USER_CONNECTIONS` | User connections and presence |
+| `DB` | D1 Database |
+| `CHAT_ROOMS` | Durable Object |
+| `USER_CONNECTIONS` | Durable Object |
 
 ### Secrets
+
+The following secrets must be configured in the Cloudflare environment:
 
 - `JWT_SECRET`
 - `REALTIME_INTERNAL_SECRET`
 - `EMAIL_CODE_SECRET`
 - `EMAIL_API_KEY`
 
-### Environment Variables
+Email configuration also uses:
 
 - `EMAIL_API_URL`
 - `EMAIL_FROM`
-- `LOCAL_STORAGE_URL` (optional)
-- `LOCAL_STORAGE_API_KEY` (optional)
 
-Never commit secrets or API keys to the repository.
+Never commit secrets, credentials, or private configuration values to the repository.
+
+## Local Development
+
+Install Wrangler:
+
+```bash
+npm install --global wrangler
+```
+
+Authenticate with Cloudflare:
+
+```bash
+wrangler login
+```
+
+Navigate to the backend directory:
+
+```bash
+cd Backend
+```
+
+Run the Worker locally:
+
+```bash
+wrangler dev
+```
+
+Local development should use a separate test database and test credentials.
+
+## Database Migrations
+
+ChatCore uses Cloudflare D1 for persistent application data.
+
+Schema changes must be maintained as versioned SQL migration files.
+
+Check migration status:
+
+```bash
+wrangler d1 migrations list chatcore-db --local
+```
+
+Apply local migrations:
+
+```bash
+wrangler d1 migrations apply chatcore-db --local
+```
+
+Apply reviewed migrations to the remote database:
+
+```bash
+wrangler d1 migrations apply chatcore-db --remote
+```
+
+**Important:** Do not apply migrations to production until they have been reviewed and tested against a separate database.
+
+The migration directory must contain the actual SQL schema required by the current Worker implementation. Do not assume that an empty database can run the Worker without the required schema.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete deployment and migration procedure.
 
 ## Deployment
 
-1. Create a Cloudflare Worker.
-2. Configure the D1 database.
-3. Set up Durable Objects.
-4. Configure secrets and environment variables.
-5. Prepare the database schema.
-6. Deploy the Worker.
+The backend is deployed independently from the Windows desktop application.
 
-**Note:** Database migrations and deployment configuration are not included yet.
+Deploy the Worker using:
 
-## Storage
+```bash
+wrangler deploy
+```
 
-File uploads are currently disabled. The storage endpoint only reports configuration status.
+Monitor runtime logs:
 
-## Project Structure
+```bash
+wrangler tail
+```
 
-    Backend/
-    ├── worker.js
-    └── README.md
+Production deployment requires correctly configured D1 bindings, Durable Objects, secrets, and database schema.
 
-## Contributing
+A successful deployment command does not automatically guarantee that all API endpoints and real-time features are operational.
 
-Contributions are welcome! Please read the repository's `CONTRIBUTING.md`.
+See **[Backend Deployment Guide](DEPLOYMENT.md)** for detailed instructions.
+
+## Production API
+
+The current configured API endpoint is:
+
+```text
+https://chatcore-api.leonidzarenko325.workers.dev/
+```
+
+The production endpoint and its availability should be verified independently.
+
+## Security
+
+Security is an important part of ChatCore's backend architecture.
+
+Security-related functionality includes:
+
+- Password hashing.
+- JWT authentication.
+- Refresh token handling.
+- Session management.
+- Email verification.
+- Request authentication and authorization.
+
+For vulnerability reporting and supported versions, see the repository's [SECURITY.md](../SECURITY.md).
+
+## Development Notes
+
+- The backend and Windows client are maintained separately.
+- API contracts must remain compatible between the Worker and desktop application.
+- Database schema changes must be accompanied by migrations.
+- New endpoints should include appropriate authentication and authorization checks.
+- Real-time functionality should be tested independently from REST API operations.
+- Production changes should be verified before being considered stable.
 
 ## License
 
-See the root `LICENSE.md`.
+ChatCore is licensed under the GNU General Public License v3.0 (GPL-3.0).
 
----
-
-Part of [ChatCore](https://github.com/leonidzarenko325-rgb/ChatCore).
+See the repository's `LICENSE` file for details.
