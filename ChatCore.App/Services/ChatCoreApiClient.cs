@@ -29,7 +29,7 @@ internal sealed class ChatCoreApiClient : IDisposable
             Timeout = TimeSpan.FromSeconds(25)
         };
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ChatCore-Windows/0.3.0");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ChatCore-Windows/0.3.1");
     }
 
     public void SetAccessToken(string? token) => _accessToken = token;

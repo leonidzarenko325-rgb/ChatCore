@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "0.3.0"
+  #define AppVersion "0.3.1"
 #endif
 
 #define AppName "ChatCore"
@@ -12,6 +12,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
+SetupIconFile=..\ChatCore.App\Assets\ChatCore.ico
 DefaultDirName={autopf}\ChatCore
 DefaultGroupName=ChatCore
 DisableProgramGroupPage=yes

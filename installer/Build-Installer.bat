@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions
-set "APP_VERSION=0.3.0"
+set "APP_VERSION=0.3.1"
 title ChatCore %APP_VERSION% Builder
 
 pushd "%~dp0" || (
