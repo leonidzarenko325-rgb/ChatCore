@@ -14,7 +14,7 @@ Cloudflare Worker backend.
 
 ## Project status
 
--   Version: 0.3.0
+-   Version: 0.3.1
 -   Platform: Windows 10/11 x64
 -   Framework: .NET 10
 -   UI: WPF
