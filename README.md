@@ -174,7 +174,7 @@ Planned and ongoing development areas include:
 
 ## License
 
-See [LICENSE](LICENSE) for license information.
+See [LICENSE](LICENSE.md) for license information.
 
 ---
 
