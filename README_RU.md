@@ -10,6 +10,7 @@ C#, WPF и .NET 10.
 -   Сайт: https://chatcore.pages.dev/
 -   GitHub: https://github.com/leonidzarenko325-rgb/ChatCore
 -   X: https://x.com/ChatCoreProject
+-   Discord: https://discord.gg/4YUgqFg7v
 
 ## Статус проекта
 
