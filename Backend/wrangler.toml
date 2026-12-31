@@ -1,0 +1,27 @@
+name = "chatcore-api"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+
+# Replace this placeholder with the database_id returned by:
+# wrangler d1 create chatcore-db
+[[d1_databases]]
+binding = "DB"
+database_name = "chatcore-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[durable_objects.bindings]]
+name = "CHAT_ROOMS"
+class_name = "ChatRoom"
+
+[[durable_objects.bindings]]
+name = "USER_CONNECTIONS"
+class_name = "UserConnection"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom", "UserConnection"]
+
+[vars]
+# Set these in Cloudflare or uncomment and configure with non-secret values.
+# EMAIL_API_URL = "https://your-email-provider.example/send"
+# EMAIL_FROM = "ChatCore <noreply@example.com>"
