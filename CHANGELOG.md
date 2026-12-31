@@ -6,6 +6,18 @@ The format is based on Keep a Changelog. Version entries describe
 project development and should not be interpreted as confirmation that
 every feature is deployed in production.
 
+## [0.3.1] — 2026-12-31
+
+### Changed
+- Updated the ChatCore application icon.
+- Replaced the PNG and ICO icon assets.
+- Updated the installer icon.
+- Updated application version information to 0.3.1.
+
+### Notes
+- No backend or API changes.
+- No new features in this patch release.
+
 ## \[0.3.0\] - 27.12.26
 
 ### Added
