@@ -20,10 +20,6 @@ Cloudflare Worker backend.
 -   UI: WPF
 -   Status: Development
 
-> Version 0.3.0 documentation describes the development target.
-> Backend-dependent features require the corresponding Cloudflare Worker
-> configuration and deployment.
-
 ## Features
 
 The project includes or is being developed with:
