@@ -1,210 +1,392 @@
-# ChatCore Backend Deployment
+# ChatCore Backend Deployment Guide
 
-This guide covers deployment of the ChatCore API Worker from the `Backend/` directory.
+This document describes how to configure, deploy, and verify the ChatCore Cloudflare Worker.
 
 **Worker:** `chatcore-api`  
-**Worker implementation:** `worker.js`  
-**Backend API version in source:** `2.1.0`  
+**Source version:** 0.4.0  
+**Runtime:** Cloudflare Workers  
 **Database:** Cloudflare D1  
-**Realtime:** Cloudflare Durable Objects
+**Real-time services:** Durable Objects
 
-> This guide describes the repository configuration. A successful `wrangler deploy` does not by itself prove that the API, database schema, email delivery, or WebSocket flows are operational.
+> This guide describes deployment of the Worker source. It does not guarantee that the currently deployed production Worker uses the same version.
 
-## Prerequisites
+## 1. Prerequisites
 
-- A Cloudflare account with Workers, D1, and Durable Objects available.
-- Node.js and npm.
-- Wrangler CLI.
-- Access to the ChatCore Cloudflare account and its production resources.
+Before starting, make sure you have:
 
-From the repository root:
+- A Cloudflare account.
+- Node.js and npm installed.
+- Wrangler CLI installed.
+- Access to the ChatCore Cloudflare project.
+- A configured D1 database.
+- The required Durable Object bindings.
+- The required Worker secrets.
+
+Install Wrangler:
+
+```bash
+npm install --global wrangler
+```
+
+Authenticate:
+
+```bash
+wrangler login
+wrangler whoami
+```
+
+Navigate to the backend directory:
 
 ```bash
 cd Backend
-npm install --global wrangler
-wrangler login
-wrangler whoami
-wrangler --version
 ```
 
-Use a Wrangler version compatible with the configuration and current Cloudflare platform.
+## 2. Configure the Worker
 
-## 1. Create or identify the D1 database
+The repository includes `wrangler.toml`.
 
-The production database is named `chatcore-db`.
+The configuration declares:
 
-If it does not already exist, create it:
+- Worker name: `chatcore-api`
+- Entry point: `worker.js`
+- D1 binding: `DB`
+- Durable Object bindings: `CHAT_ROOMS` and `USER_CONNECTIONS`
 
-```bash
-wrangler d1 create chatcore-db
-```
-
-Copy the returned database ID into `wrangler.toml`, replacing:
+The D1 database configuration contains a placeholder:
 
 ```toml
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 ```
 
-If the database already exists, do not create another one. Find its existing ID in the Cloudflare dashboard or with Wrangler and use that ID.
+Replace it with the actual database ID from your Cloudflare account.
 
-**Important:** Never point a test deployment at the production database unintentionally.
+Do not commit private account credentials or secrets.
 
-## 2. Configure Worker bindings
+## 3. Create or select a D1 database
 
-The checked-in `wrangler.toml` declares these bindings:
+If you do not already have the ChatCore database, create one:
 
-| Binding | Type | Purpose |
-|---|---|---|
-| `DB` | D1 | Application database |
-| `CHAT_ROOMS` | Durable Object | Realtime chat rooms |
-| `USER_CONNECTIONS` | Durable Object | User connections and presence |
+```bash
+wrangler d1 create chatcore-db
+```
 
-The Durable Object classes exported by `worker.js` are `ChatRoom` and `UserConnection`. The configuration declares their initial SQLite-backed Durable Object migration.
+Save the returned database ID and put it in `wrangler.toml`.
 
-Review the Cloudflare dashboard and Wrangler output to ensure the deployed Worker uses these exact binding names.
+If the database already exists, verify that it is the correct database before changing the configuration.
 
-## 3. Configure secrets
+Inspect its information:
 
-Set secrets interactively from the `Backend/` directory:
+```bash
+wrangler d1 info chatcore-db
+```
+
+## 4. Configure Durable Objects
+
+The Worker uses two Durable Object classes:
+
+| Class | Binding |
+|---|---|
+| `ChatRoom` | `CHAT_ROOMS` |
+| `UserConnection` | `USER_CONNECTIONS` |
+
+The initial Durable Object migration is declared in `wrangler.toml`:
+
+```toml
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatRoom", "UserConnection"]
+```
+
+Do not rename or remove existing Durable Object classes without planning a migration. Durable Object migrations can affect existing production state.
+
+## 5. Configure secrets
+
+The following secrets are required by the corresponding backend functionality:
+
+| Secret | Purpose |
+|---|---|
+| `JWT_SECRET` | JWT signing |
+| `REALTIME_INTERNAL_SECRET` | Internal real-time service authentication |
+| `EMAIL_CODE_SECRET` | Email verification and password recovery codes |
+
+Use strong, randomly generated values of at least 32 bytes.
+
+Set them using Wrangler:
 
 ```bash
 wrangler secret put JWT_SECRET
 wrangler secret put REALTIME_INTERNAL_SECRET
 wrangler secret put EMAIL_CODE_SECRET
-wrangler secret put EMAIL_API_KEY
 ```
 
-Use strong, independently generated secret values. The Worker expects `EMAIL_CODE_SECRET` to contain at least 32 bytes.
+Wrangler will prompt you to enter each value.
 
-The email provider also requires these non-secret environment variables:
+Never put secret values directly into `wrangler.toml`, source files, documentation, or Git commits.
+
+## 6. Configure email delivery
+
+Email delivery requires a supported provider configuration.
+
+### Resend
+
+Configure:
+
+```bash
+wrangler secret put RESEND_API_KEY
+```
+
+If necessary, configure the sender address using the supported Worker environment variable:
+
+```toml
+[vars]
+RESEND_FROM = "ChatCore <noreply@example.com>"
+```
+
+Use a sender domain that has been properly configured with your email provider.
+
+### Generic email provider
+
+The Worker also supports a generic email provider adapter.
+
+Configure the corresponding environment variables:
 
 - `EMAIL_API_URL`
 - `EMAIL_FROM`
 
-Set them through the Cloudflare Worker environment-variable settings or add appropriate non-secret `[vars]` values to `wrangler.toml`. Do not commit API keys, JWT secrets, internal secrets, or other credentials.
-
-The optional `LOCAL_STORAGE_URL` and `LOCAL_STORAGE_API_KEY` variables are referenced by the Worker storage-status functionality. File uploads are currently disabled; configuring these values does not enable upload support.
-
-## 4. D1 schema and migrations
-
-The current repository revision does not yet contain a verified, complete D1 migration history. The Worker source references tables including users, profiles, sessions, devices, contacts, chats, messages, channels, channel posts, reactions, comments, privacy settings, and verification/reset codes.
-
-**Do not deploy this Worker against an empty D1 database and do not run guessed SQL.** The database schema must be recovered and checked against every SQL statement in `worker.js` and, where available, the existing production schema.
-
-Once reviewed migration files have been added under `Backend/migrations/`, use Wrangler's migration workflow.
-
-Check the migration status:
+Store the API key as a secret:
 
 ```bash
-wrangler d1 migrations list chatcore-db --local
-wrangler d1 migrations list chatcore-db --remote
+wrangler secret put EMAIL_API_KEY
 ```
 
-Apply migrations to a local database first:
+Make sure the provider accepts the request format expected by the Worker.
+
+## 7. Verify the D1 schema
+
+**Important:** The repository currently does not contain a verified `Backend/migrations/` directory or a complete checked-in migration history.
+
+Do not deploy against an empty D1 database expecting the Worker to create every required table automatically.
+
+Before deployment:
+
+1. Inspect the SQL statements and database operations in `worker.js`.
+2. Identify every table and column required by the current source.
+3. Inspect the existing D1 database.
+4. Compare the actual schema with the Worker requirements.
+5. Test any schema changes against a disposable database first.
+
+Useful commands:
 
 ```bash
-wrangler d1 migrations apply chatcore-db --local
+wrangler d1 info chatcore-db
 ```
 
-After validating the local schema and application behavior, apply the reviewed migrations to the remote database:
+Inspect tables in a local database:
 
 ```bash
-wrangler d1 migrations apply chatcore-db --remote
+wrangler d1 execute chatcore-db --local --command "SELECT name FROM sqlite_master WHERE type='table';"
 ```
 
-Do not run the remote command until the migration files have been reviewed, a production backup/restore plan exists, and the target database has been positively identified.
+Inspect tables in the remote database:
 
-### Migration conventions
+```bash
+wrangler d1 execute chatcore-db --remote --command "SELECT name FROM sqlite_master WHERE type='table';"
+```
 
-- Store schema changes as numbered SQL files in `Backend/migrations/`.
-- Never rewrite a migration that has already been applied to a shared or production database.
-- Add a new migration for each subsequent schema change.
-- Prefer additive, backwards-compatible changes when possible.
-- Test migrations against a disposable local or staging database.
-- Document any data backfill and destructive operation.
-- Keep the migration history in version control.
+Do not run unverified SQL against production.
 
-## 5. Deploy the Worker
+## 8. Local development
 
-After the D1 ID, bindings, Durable Object configuration, secrets, and required schema are ready:
+Start the local Worker:
+
+```bash
+wrangler dev
+```
+
+Test the API locally before deploying.
+
+Check:
+
+- Worker startup.
+- D1 connectivity.
+- Authentication.
+- User and profile operations.
+- Chat and channel endpoints.
+- Email provider configuration.
+- WebSocket connections.
+
+Use test accounts and test data.
+
+## 9. Deploy the Worker
+
+Once configuration, bindings, secrets, and database schema have been verified:
 
 ```bash
 wrangler deploy
 ```
 
-Inspect deployments:
+Wait for Wrangler to confirm the deployment.
+
+Inspect deployment history:
 
 ```bash
 wrangler deployments list
 ```
 
-Follow runtime logs:
+Follow live logs:
 
 ```bash
 wrangler tail
 ```
 
-The expected Worker name is `chatcore-api`. Confirm the deployed URL in the Wrangler output and Cloudflare dashboard. The Windows client currently uses:
+A successful deployment confirms that Cloudflare accepted the deployment. It does not prove that all application features are functioning correctly.
 
-```text
-https://chatcore-api.leonidzarenko325.workers.dev/
+## 10. Health checks
+
+The Worker exposes these health endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `/` | Basic Worker response |
+| `/api/v1/health` | API health |
+| `/api/v1/database/health` | Database binding health |
+
+Test them using your deployed Worker URL.
+
+For example:
+
+```bash
+curl https://chatcore-api.leonidzarenko325.workers.dev/api/v1/health
 ```
 
-## 6. Post-deployment verification
+The database health endpoint confirms database binding availability; it should not be treated as proof that the complete database schema is correct.
 
-A deployment is not considered verified until the following checks have been performed against the deployed environment:
+## 11. Post-deployment verification
 
-- The Worker hostname resolves and responds over HTTPS.
-- Authentication endpoints can reach D1.
-- Registration, login, logout, and refresh behavior work as expected.
-- Email verification and password recovery work when email configuration is enabled.
-- User, chat, message, and channel operations use the expected schema.
-- Chat and presence Durable Object connections can be established.
-- WebSocket authentication and event handling work.
-- Unauthorized requests are rejected.
-- Runtime logs contain no unexpected database, binding, or Durable Object errors.
+After deployment, verify the following functionality.
 
-Run tests against a staging database and test accounts wherever possible. Never use real users' data for routine integration testing.
+### Authentication
 
-## 7. Updating the Worker
+- Register a test account.
+- Log in.
+- Refresh an access token.
+- Log out.
+- Test email verification if configured.
+- Test password recovery if configured.
 
-For a routine Worker-only update:
+### User functionality
 
-1. Review the code and configuration changes.
-2. Check whether the update requires a D1 schema migration.
-3. Test the change locally or in staging.
-4. Apply any reviewed migration using the safe migration process above.
-5. Deploy with `wrangler deploy`.
-6. Verify critical API and realtime flows.
-7. Monitor logs with `wrangler tail`.
+- Retrieve the current user's profile.
+- Update profile information.
+- Check privacy settings.
+- Search for users.
+- Check presence.
 
-A rollback of Worker code does not automatically roll back D1 schema changes. Database rollback must be planned separately.
+### Social functionality
 
-## Troubleshooting
+- Send a friend request.
+- Accept or reject a request.
+- Remove a contact.
+- Test blocking.
 
-### D1 database not found
+### Messaging
 
-Check the `DB` binding, database name, database ID, and selected Cloudflare account.
+- Create a private chat.
+- Create a group chat.
+- Send and retrieve messages.
+- Test reactions.
+- Test read states.
 
-### Missing secret or environment variable
+### Channels
 
-Verify the production Worker environment has the required secret or variable. Secrets are not read from a local `.env` file automatically.
+- Retrieve channels.
+- Create a channel if authorized.
+- Subscribe to a channel.
+- Retrieve posts.
+- Test reactions and comments.
 
-### Durable Object binding or migration error
+### Real-time functionality
 
-Check the binding names and class names in `wrangler.toml` against the exports in `worker.js`. Confirm that the Durable Object migration has been applied to the intended environment.
+- Connect to a chat WebSocket.
+- Connect to the presence WebSocket.
+- Verify authentication.
+- Test message delivery.
+- Check reconnection behavior.
 
-### SQL errors or missing tables
+## 12. Troubleshooting
 
-Check the applied migration history and confirm that the deployed Worker is compatible with the database schema. Do not fix production errors by manually guessing SQL statements.
+### Worker returns database errors
 
-### WebSocket connection failure
+Possible causes:
 
-Check the Worker route, Durable Object bindings, authentication, and `REALTIME_INTERNAL_SECRET`. Review the Worker logs while reproducing the issue.
+- Incorrect D1 database ID.
+- Missing `DB` binding.
+- Missing database tables or columns.
+- Schema mismatch between Worker source and D1.
 
-## Related files
+Check the configuration and inspect the database schema.
 
-- `worker.js` — API and Durable Object implementation.
-- `wrangler.toml` — Worker deployment configuration.
-- `migrations/` — versioned D1 schema migrations (to be added after schema verification).
-- `README.md` — backend overview.
+### Authentication fails
+
+Check:
+
+- `JWT_SECRET` is configured.
+- The client uses the correct API base URL.
+- The request contains the expected authentication data.
+- The deployed Worker matches the intended source version.
+
+### Email verification does not work
+
+Check:
+
+- Email provider configuration.
+- API key validity.
+- Sender address configuration.
+- Provider-side domain verification.
+- Worker logs using `wrangler tail`.
+
+### WebSocket connections fail
+
+Check:
+
+- Durable Object bindings.
+- Durable Object migration history.
+- Authentication headers or parameters.
+- The real-time endpoint used by the client.
+- Worker logs.
+
+## 13. Rollback considerations
+
+Cloudflare Worker deployments can be rolled back independently of D1 schema changes.
+
+Before changing production database structures:
+
+- Back up important data.
+- Test migrations.
+- Plan compatibility with the currently deployed Worker.
+- Avoid destructive schema changes without a recovery plan.
+
+Rolling back Worker code does not automatically roll back D1 schema changes.
+
+## 14. Production checklist
+
+- [ ] Correct D1 database ID configured.
+- [ ] `DB` binding available.
+- [ ] `CHAT_ROOMS` binding available.
+- [ ] `USER_CONNECTIONS` binding available.
+- [ ] Durable Object migration configured.
+- [ ] Required secrets configured.
+- [ ] Email provider configured if needed.
+- [ ] D1 schema verified.
+- [ ] Local tests passed.
+- [ ] Worker deployed.
+- [ ] Health endpoints checked.
+- [ ] Authentication tested.
+- [ ] Messaging tested.
+- [ ] Channels tested.
+- [ ] WebSockets tested.
+- [ ] Logs checked for errors.
+
+---
+
+**Next:** See [API-INTEGRATION.md](../docs/API-INTEGRATION.md) for API routes and desktop-client integration details.
