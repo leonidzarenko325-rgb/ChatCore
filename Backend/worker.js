@@ -244,11 +244,18 @@ function randomToken(bytes = 32) {
 }
 
 function randomNumericCode() {
-  const value = crypto.getRandomValues(
-    new Uint32Array(1)
-  )[0];
+  const max = 1000000;
+  const range = 0x100000000; // 2^32
+  const limit = Math.floor(range / max) * max;
 
-  return String(value % 1000000).padStart(6, "0");
+  let value;
+  do {
+    value = crypto.getRandomValues(
+      new Uint32Array(1)
+    )[0];
+  } while (value >= limit);
+
+  return String(value % max).padStart(6, "0");
 }
 
 async function sha256(value) {
