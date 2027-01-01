@@ -8,6 +8,7 @@
 - **GitHub:** https://github.com/leonidzarenko325-rgb/ChatCore
 - **X:** https://x.com/ChatCoreProject
 - **Discord:** https://discord.gg/4YUgqFg7v
+- **DonationAlerts:** https://www.donationalerts.com/r/iphone11core
 
 ## Статус проекта
 
